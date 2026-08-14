@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 40 40" fill="none" role="img" aria-label="SheetDocs">
+  <rect x="2.5" y="6" width="14" height="28" rx="2.5" fill="#ECEDFD" stroke="#2436C6" stroke-width="2.2"/>
+  <line x1="3.6" y1="13" x2="15.4" y2="13" stroke="#2436C6" stroke-width="1.9"/>
+  <line x1="9.5" y1="7" x2="9.5" y2="33" stroke="#2436C6" stroke-width="1.7"/>
+  <path d="M18.6 20h5.2m0 0-2.2-2.4M23.8 20l-2.2 2.4" stroke="#E8431F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="25.5" y="6" width="12" height="28" rx="2.5" fill="#FFFFFF" stroke="#E8431F" stroke-width="2.2"/>
+  <line x1="28.6" y1="14" x2="34.4" y2="14" stroke="#E8431F" stroke-width="1.9"/>
+  <line x1="28.6" y1="20" x2="34.4" y2="20" stroke="#F0A691" stroke-width="1.9"/>
+  <line x1="28.6" y1="26" x2="32.2" y2="26" stroke="#F0A691" stroke-width="1.9"/>
+</svg>
