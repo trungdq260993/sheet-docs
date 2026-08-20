@@ -4,7 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SheetDocs — Excel → Word, mỗi dòng một file</title>
-<meta name="description" content="SheetDocs đọc danh sách Excel, điền vào template Word theo tên cột, xuất mỗi dòng một file .docx, gói chung trong một file .zip. Chạy hoàn toàn trong trình duyệt, dùng được offline.">
+<meta name="description" content="SheetDocs đọc danh sách Excel, điền vào template Word theo tên cột, xuất mỗi dòng một file .docx, gói chung trong một file .zip. Chạy hoàn toàn trong trình duyệt, dữ liệu không rời khỏi máy bạn.">
+
+<!-- Thẻ chia sẻ: để link dán vào Zalo / Teams / Slack hiện tên và mô tả tử tế.
+     Chưa đặt og:image và og:url vì hai thẻ đó cần URL tuyệt đối — thêm khi đã có tên miền. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SheetDocs">
+<meta property="og:title" content="SheetDocs — Excel → Word, mỗi dòng một file">
+<meta property="og:description" content="Nạp danh sách Excel và một template Word, nhận về mỗi dòng một file .docx trong một file .zip. Không tài khoản, không cài đặt.">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SheetDocs — Excel → Word, mỗi dòng một file">
+<meta name="twitter:description" content="Nạp danh sách Excel và một template Word, nhận về mỗi dòng một file .docx trong một file .zip. Không tài khoản, không cài đặt.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDQwIDQwIiBmaWxsPSJub25lIj4gPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAgMjApIHNjYWxlKDEuMSkgdHJhbnNsYXRlKC0yMCAtMjApIj4gPHJlY3QgeD0iMi41IiB5PSI2IiB3aWR0aD0iMTQiIGhlaWdodD0iMjgiIHJ4PSIyLjUiIGZpbGw9IiNFQ0VERkQiIHN0cm9rZT0iIzI0MzZDNiIgc3Ryb2tlLXdpZHRoPSIyLjYiLz4gPGxpbmUgeDE9IjMuOCIgeTE9IjEzIiB4Mj0iMTUuMiIgeTI9IjEzIiBzdHJva2U9IiMyNDM2QzYiIHN0cm9rZS13aWR0aD0iMi4yIi8+IDxsaW5lIHgxPSI5LjUiIHkxPSI3LjMiIHgyPSI5LjUiIHkyPSIzMi43IiBzdHJva2U9IiMyNDM2QzYiIHN0cm9rZS13aWR0aD0iMiIvPiA8cGF0aCBkPSJNMTguNCAyMGg1LjZtMCAwLTIuNC0yLjZNMjQgMjBsLTIuNCAyLjYiIHN0cm9rZT0iI0U4NDMxRiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4gPHJlY3QgeD0iMjUuNSIgeT0iNiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjI4IiByeD0iMi41IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNFODQzMUYiIHN0cm9rZS13aWR0aD0iMi42Ii8+IDxsaW5lIHgxPSIyOC42IiB5MT0iMTQiIHgyPSIzNC40IiB5Mj0iMTQiIHN0cm9rZT0iI0U4NDMxRiIgc3Ryb2tlLXdpZHRoPSIyLjIiLz4gPGxpbmUgeDE9IjI4LjYiIHkxPSIyMCIgeDI9IjM0LjQiIHkyPSIyMCIgc3Ryb2tlPSIjRjBBNjkxIiBzdHJva2Utd2lkdGg9IjIuMiIvPiA8L2c+IDwvc3ZnPg==">
 <style>
 /* ======================= font nhúng =======================
@@ -29,7 +41,9 @@ unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+0
 /* ======================= tokens (đồng bộ với app.html) ======================= */
 :root{
   --paper:#EDEEE6; --surface:#FAFAF7; --card:#FFFFFF; --sunken:#F3F4EC;
-  --ink:#15171C; --muted:#666B62; --faint:#949A8D;
+  /* --faint dùng cho chữ nhỏ nhất trên trang (nhãn, chú thích, footer) nên phải đạt
+     tương phản AA 4.5:1 trên cả 4 nền paper/surface/card/sunken — #949A8D cũ chỉ được 2.5:1 */
+  --ink:#15171C; --muted:#666B62; --faint:#666D5C;
   --indigo:#2436C6; --indigo-700:#1B29A2; --indigo-wash:#ECEDFD; --indigo-line:#C7CBF6;
   --verm:#E8431F; --verm-700:#C4330F; --verm-ink:#A32C0C; --verm-wash:#FDE8E1; --verm-line:#F4BDAC;
   --ok:#177C43; --ok-wash:#E7F3EC; --ok-line:#B2DBC3;
@@ -61,7 +75,8 @@ code{font:500 12.5px var(--mono); background:var(--indigo-wash); color:var(--ind
 /* ======================= app bar ======================= */
 .appbar{position:sticky; top:0; z-index:30; height:var(--bar);
   background:rgba(237,238,230,.86); backdrop-filter:saturate(1.4) blur(10px);
-  border-bottom:1px solid var(--line)}
+  border-bottom:1px solid var(--line); box-shadow:0 10px 24px -20px rgba(21,23,28,0); transition:box-shadow .25s ease}
+.appbar.scrolled{box-shadow:0 10px 24px -16px rgba(21,23,28,.28)}
 .appbar-in{max-width:1120px; margin:0 auto; height:100%; padding:0 24px;
   display:flex; align-items:center; gap:14px}
 .brand{display:flex; align-items:center; gap:11px; min-width:0; text-decoration:none; color:inherit}
@@ -93,10 +108,32 @@ code{font:500 12.5px var(--mono); background:var(--indigo-wash); color:var(--ind
 .btn-ghost:hover{background:var(--indigo-wash)}
 .btn-sm{padding:7px 13px; font-size:13px}
 
+/* ======================= hiệu ứng khi cuộn ======================= */
+/* .reveal: item tĩnh (không có hover riêng) — trượt lên + mờ dần khi vào khung nhìn.
+   .reveal-fade: dùng cho item có hiệu ứng hover translateY riêng (card, chip…) —
+   chỉ mờ dần, không transform, để tránh việc rule .in (3 class, specificity cao
+   hơn :hover 2 class) đè mất transform lúc hover sau khi đã hiện ra. */
+.reveal, .reveal-fade{opacity:1; transform:none}
+.js-anim .reveal{opacity:0; transform:translateY(16px);
+  transition:opacity .6s cubic-bezier(.16,.8,.3,1), transform .6s cubic-bezier(.16,.8,.3,1)}
+.js-anim .reveal.in{opacity:1; transform:translateY(0)}
+.js-anim .reveal-fade{opacity:0; transition:opacity .6s ease}
+.js-anim .reveal-fade.in{opacity:1}
+.reveal-group > *:nth-child(1){transition-delay:0ms}
+.reveal-group > *:nth-child(2){transition-delay:60ms}
+.reveal-group > *:nth-child(3){transition-delay:120ms}
+.reveal-group > *:nth-child(4){transition-delay:180ms}
+.reveal-group > *:nth-child(5){transition-delay:240ms}
+.reveal-group > *:nth-child(6){transition-delay:300ms}
+.reveal-group > *:nth-child(7){transition-delay:360ms}
+.reveal-group > *:nth-child(8){transition-delay:420ms}
+
 /* ======================= layout chung ======================= */
 .wrap{max-width:1120px; margin:0 auto; padding:0 24px}
 section{padding:58px 0}
-section + section{border-top:1px solid var(--line-soft)}
+/* --line-soft chỉ cách nền trang 7.5 đơn vị màu nên đường ngăn vùng gần như vô hình;
+   dùng --line cho thống nhất với đường kẻ của thanh trên và chân trang */
+section + section{border-top:1px solid var(--line)}
 .sec-head{max-width:60ch; margin-bottom:26px}
 .eyebrow{font:600 10.5px/1 var(--ui); letter-spacing:.09em; text-transform:uppercase;
   color:var(--indigo); margin-bottom:10px}
@@ -128,9 +165,11 @@ h1 em{font-style:normal; color:var(--verm)}
 .flow{display:flex; align-items:center; gap:12px; justify-content:center}
 .flow-col{display:flex; flex-direction:column; gap:12px; min-width:0}
 .op{font:600 20px var(--dis); color:var(--line-strong); flex:none; display:grid; place-items:center}
-.op svg{width:22px; height:22px; color:var(--verm)}
+.op svg{width:22px; height:22px; color:var(--verm); animation:op-pulse 2.2s ease-in-out infinite}
+@keyframes op-pulse{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
 .mini{background:var(--card); border:1px solid var(--line); border-radius:var(--r-sm);
-  box-shadow:var(--sh-1); overflow:hidden; width:100%}
+  box-shadow:var(--sh-1); overflow:hidden; width:100%; transition:transform .25s ease, box-shadow .25s ease}
+.mini:hover{transform:translateY(-2px); box-shadow:0 14px 28px -18px rgba(21,23,28,.3)}
 .mini-cap{font:600 10.5px/1 var(--ui); letter-spacing:.07em; text-transform:uppercase;
   color:var(--faint); padding:9px 11px; border-bottom:1px solid var(--line-soft); display:flex; gap:7px; align-items:center}
 .mini-cap i{width:7px; height:7px; border-radius:2px; display:inline-block}
@@ -156,24 +195,62 @@ table.grid td{color:var(--ink)}
   font:500 13px/1 var(--ui); color:var(--muted);
   background:var(--card); border:1px solid var(--line);
   padding:9px 14px 9px 12px; border-radius:999px; box-shadow:var(--sh-1);
-  transition:color .15s, border-color .15s, background .15s}
+  transition:color .15s, border-color .15s, background .15s, transform .15s}
 .uc::before{content:""; width:6px; height:6px; border-radius:50%; flex:none;
   background:var(--indigo-line); transition:background .15s}
-.uc:hover{color:var(--ink); border-color:var(--indigo-line); background:var(--indigo-wash)}
+.uc:hover{color:var(--ink); border-color:var(--indigo-line); background:var(--indigo-wash); transform:translateY(-2px)}
 .uc:hover::before{background:var(--indigo)}
 
 /* ======================= các bước ======================= */
-.steps{display:grid; gap:14px}
-.stepcard{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
-  box-shadow:var(--sh-1); padding:18px 20px; display:grid;
-  grid-template-columns:26px minmax(0,1fr) minmax(0,.85fr); gap:0 14px; align-items:start}
-.stepcard .num{font:700 12.5px/1 var(--dis); color:var(--indigo);
-  border:1.5px solid var(--indigo-line); background:var(--indigo-wash);
-  width:26px; height:26px; border-radius:999px; display:grid; place-items:center; margin-top:1px}
-.stepcard h3{font-size:16px; line-height:1.3}
-.stepcard .body{min-width:0}
-.stepcard .body > p{color:var(--muted); font-size:14px; margin-top:6px}
-.stepcard .body p b{color:var(--ink); font-weight:600}
+/* ảnh chụp app thật: nói thay cho cả chục dòng mô tả từng nút */
+.guideshot{margin:0 0 30px; position:relative}
+/* quầng sáng phía sau — cùng thủ pháp radial-gradient với hero, để ảnh không chìm
+   vào nền trang vốn trùng đúng màu nền của app. Cho quầng toả lên trên là chính,
+   phía dưới chừa ra để không hắt tối xuống phần nội dung kế tiếp. */
+.guideshot::before{content:""; position:absolute; z-index:0; inset:-7% -4% 4%; pointer-events:none;
+  background:
+    radial-gradient(48% 48% at 26% 18%, rgba(36,54,198,.20), transparent 70%),
+    radial-gradient(44% 44% at 80% 24%, rgba(232,67,31,.16), transparent 70%);
+  filter:blur(46px)}   /* blur để quầng tan hẳn ở mép, không lộ thành khối chữ nhật */
+/* bóng vừa đủ để nhấc ảnh khỏi mặt phẳng, không đổ sâu xuống dòng chữ bên dưới */
+.shotframe{position:relative; z-index:1; border-radius:var(--r); overflow:hidden;
+  border:1px solid var(--line-strong); background:var(--card);
+  box-shadow:0 1px 3px -1px rgba(21,23,28,.10), 0 14px 30px -22px rgba(21,23,28,.38)}
+.shotbar{display:flex; align-items:center; gap:7px; padding:11px 14px;
+  background:var(--surface); border-bottom:1px solid var(--line)}
+.shotbar i{width:9px; height:9px; border-radius:50%; background:var(--line-strong)}
+.shotbar i:first-child{background:var(--verm-line)}
+.guideshot img{display:block; width:100%; height:auto}
+/* Bốn bước dạng hàng mở được: tiêu đề + tóm tắt luôn hiện, chi tiết nằm trong
+   chính hàng đó nên không phải mở cả bốn mới xem được một. */
+.steplist{list-style:none; display:flex; flex-direction:column; gap:8px}
+details.step{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-sm);
+  overflow:hidden; transition:border-color .18s, box-shadow .18s, background .18s}
+/* hover phải làm hàng NỔI LÊN: sáng hơn + viền rõ + bóng nhẹ.
+   Trước đây tô nền --sunken, mà màu đó gần trùng --paper của nền trang nên
+   hàng bị tối đi và chìm xuống — đúng ngược cái cần. */
+details.step:hover{background:var(--card); border-color:var(--line-strong); box-shadow:var(--sh-1)}
+details.step[open]{background:var(--card); border-color:var(--verm-line); box-shadow:var(--sh-1)}
+details.step > summary{cursor:pointer; list-style:none; display:flex; gap:12px; align-items:flex-start;
+  padding:13px 15px}
+details.step > summary::-webkit-details-marker{display:none}
+details.step:hover > summary::after{border-left-color:var(--verm)}
+/* Cả hàng chạy trên một nhịp dòng 22px: số tròn, tiêu đề, tóm tắt và mũi tên đều
+   cao đúng 22px nên tâm chúng trùng nhau thay vì chỉ trùng mép trên. */
+.qnum{flex:none; width:22px; height:22px; border-radius:999px; display:grid; place-items:center;
+  font:700 11.5px/1 var(--dis); color:#fff; background:var(--verm)}
+.stext{flex:1; min-width:0; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px;
+  line-height:22px}
+.stext > b{font:600 14px/22px var(--ui); color:var(--ink); flex:none}
+.stext > span{font-size:13.5px; line-height:22px; color:var(--muted)}
+details.step > summary::after{content:""; flex:none; margin-left:auto; width:0; height:0;
+  border:4.5px solid transparent; border-left-color:var(--faint);
+  align-self:flex-start; margin-top:6.5px;   /* 6.5 + 4.5 = 11 = tâm của dòng 22px */
+  transition:transform .18s; transform-origin:2px 50%}
+details.step[open] > summary::after{transform:rotate(90deg)}
+/* 32 + 17 (lề treo của dấu chấm) = 49 = đúng trục chữ của tiêu đề phía trên */
+.sbody{padding:2px 16px 15px 32px}
+.sbody-two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.78fr); gap:0 16px; align-items:start}
 .bullets{list-style:none; margin-top:11px; display:flex; flex-direction:column; gap:7px}
 .bullets li{position:relative; padding-left:17px; font-size:13.5px; color:var(--muted)}
 .bullets li::before{content:""; position:absolute; left:2px; top:8px; width:5px; height:5px;
@@ -217,12 +294,16 @@ table.grid td{color:var(--ink)}
 .note code{background:rgba(0,0,0,.06); border-color:transparent; color:inherit}
 .rules{list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:10px; margin-top:20px}
 .rules li{background:var(--card); border:1px solid var(--line); border-radius:var(--r-sm);
-  padding:13px 15px; font-size:13.5px; color:var(--muted)}
+  padding:13px 15px; font-size:13.5px; color:var(--muted);
+  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease}
+.rules li:hover{transform:translateY(-2px); box-shadow:var(--sh-1); border-color:var(--indigo-line)}
 .rules li > b{display:block; color:var(--ink); font-weight:600; font-size:13.5px; margin-bottom:4px}
 
 /* ======================= mẹo ======================= */
 .tips{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px}
-.tip{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:16px 18px}
+.tip{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:16px 18px;
+  transition:transform .2s ease, box-shadow .2s ease}
+.tip:hover{transform:translateY(-3px); box-shadow:0 16px 32px -20px rgba(21,23,28,.28)}
 .tip .ico{width:30px; height:30px; border-radius:8px; background:var(--indigo-wash);
   border:1px solid var(--indigo-line); display:grid; place-items:center; margin-bottom:11px}
 .tip .ico svg{width:16px; height:16px; color:var(--indigo)}
@@ -233,28 +314,30 @@ table.grid td{color:var(--ink)}
 
 /* ======================= faq ======================= */
 .faq{display:flex; flex-direction:column; gap:8px; max-width:78ch}
-details.q{background:var(--card); border:1px solid var(--line); border-radius:var(--r-sm); overflow:hidden}
+details.q{background:var(--card); border:1px solid var(--line); border-radius:var(--r-sm); overflow:hidden;
+  transition:border-color .18s, box-shadow .18s}
+/* thẻ vốn đã trắng nên không sáng thêm được: đánh dấu hover bằng viền và bóng,
+   chứ tô nền ngà vào thì thẻ tối đi và trông như bị vô hiệu hoá */
+details.q:hover{border-color:var(--line-strong); box-shadow:var(--sh-1)}
+details.q[open]{border-color:var(--indigo-line)}
+details.q:hover > summary::before{border-left-color:var(--indigo)}
 details.q > summary{cursor:pointer; list-style:none; display:flex; align-items:flex-start; gap:10px;
   padding:13px 16px; font-weight:600; font-size:14px}
 details.q > summary::-webkit-details-marker{display:none}
 details.q > summary::before{content:""; width:0; height:0; border:4.5px solid transparent;
   border-left-color:var(--faint); transition:transform .18s; transform-origin:2px 50%; margin-top:6px; flex:none}
 details.q[open] > summary::before{transform:rotate(90deg)}
-details.q > summary:hover{background:var(--surface)}
 details.q .a{padding:0 16px 15px 32px; font-size:13.5px; color:var(--muted)}
 details.q .a p + p{margin-top:8px}
 
 /* ======================= triển khai / kỹ thuật ======================= */
 .two{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px}
-.block{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:18px 20px}
+.block{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:18px 20px;
+  transition:transform .2s ease, box-shadow .2s ease}
+.block:hover{transform:translateY(-3px); box-shadow:0 16px 32px -20px rgba(21,23,28,.28)}
 .block h3{font-size:15.5px}
 .block p{font-size:13.5px; color:var(--muted); margin-top:8px}
 .block .bullets{margin-top:10px}
-.stacklist{list-style:none; display:flex; flex-direction:column; gap:8px; margin-top:12px}
-.stacklist li{display:flex; gap:10px; align-items:baseline; font-size:13.5px; color:var(--muted);
-  border-top:1px dashed var(--line); padding-top:8px}
-.stacklist li:first-child{border-top:0; padding-top:0}
-.stacklist .k{font:600 12px var(--mono); color:var(--ink); flex:none; min-width:96px}
 
 /* ======================= closing ======================= */
 .closing{text-align:center; padding:64px 0 70px}
@@ -276,13 +359,14 @@ footer{border-top:1px solid var(--line); background:var(--surface)}
 @media (max-width:940px){
   .hero-in{grid-template-columns:1fr; gap:34px}
   h1{font-size:36px}
-  .stepcard{grid-template-columns:26px minmax(0,1fr)}
-  .stepcard .aside{grid-column:2; margin-top:14px}
+  .sbody-two{grid-template-columns:1fr}
+  .sbody-two .aside{margin-top:12px}
   .example{grid-template-columns:1fr}
   .navlinks{display:none}
 }
 @media (max-width:640px){
   .appbar-in,.wrap,.foot-in{padding-left:14px; padding-right:14px}
+  .sbody{padding-right:14px}
   .wordmark span{display:none}
   section{padding:42px 0}
   .hero{padding:40px 0 36px}
@@ -338,28 +422,28 @@ footer{border-top:1px solid var(--line); background:var(--surface)}
   <!-- ============================ HERO ============================ -->
   <section class="hero">
     <div class="wrap hero-in">
-      <div>
-        <span class="kicker">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-          <span data-t="heroKicker">Một file HTML · chạy trong trình duyệt · không server</span>
+      <div class="reveal-group">
+        <span class="kicker reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+          <span data-t="heroKicker">Hết copy–paste từng người, từng dòng</span>
         </span>
-        <h1 data-th="heroTitle">Một danh sách Excel,<br><em>mỗi dòng một file Word.</em></h1>
-        <p class="lead" data-t="heroLead">SheetDocs đọc bảng tính của bạn, điền vào một template Word theo tên cột, rồi trả về mỗi dòng một file .docx — tất cả gói trong một file .zip. Không tài khoản, không cài đặt, không có gì rời khỏi máy bạn.</p>
-        <div class="cta">
+        <h1 class="reveal" data-th="heroTitle">Một danh sách Excel,<br><em>mỗi dòng một file Word.</em></h1>
+        <p class="lead reveal" data-t="heroLead">SheetDocs đọc bảng tính của bạn, điền vào một template Word theo tên cột, rồi trả về mỗi dòng một file .docx — tất cả gói trong một file .zip. Không tài khoản, không cài đặt, không có gì rời khỏi máy bạn.</p>
+        <div class="cta reveal">
           <a class="btn btn-primary" href="app.html">
             <span data-t="ctaOpen">Mở SheetDocs</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></svg>
           </a>
           <a class="btn btn-ghost" href="#huong-dan" data-t="ctaGuide">Xem hướng dẫn 4 bước</a>
         </div>
-        <div class="badges">
+        <div class="badges reveal">
           <span class="badge">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>
             <span data-t="badge1">Dữ liệu không rời khỏi máy</span>
           </span>
           <span class="badge">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>
-            <span data-t="badge2">Dùng được offline</span>
+            <span data-t="badge2">Giữ nguyên trình bày Word</span>
           </span>
           <span class="badge">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>
@@ -369,7 +453,7 @@ footer{border-top:1px solid var(--line); background:var(--surface)}
       </div>
 
       <!-- sơ đồ luồng -->
-      <div class="flow" aria-hidden="true">
+      <div class="flow reveal" style="transition-delay:.32s" aria-hidden="true">
         <div class="flow-col" style="flex:1.05">
           <div class="mini">
             <div class="mini-cap"><i style="background:var(--ok)"></i> <span data-t="flowXlsx">danh sách .xlsx</span></div>
@@ -406,19 +490,19 @@ footer{border-top:1px solid var(--line); background:var(--surface)}
   <!-- ============================ DÙNG VÀO VIỆC GÌ ============================ -->
   <section>
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <div class="eyebrow" data-t="ucEyebrow">Hợp với việc gì</div>
         <h2 data-t="ucTitle">Khi bạn phải làm cùng một văn bản cho cả một danh sách</h2>
-        <p data-t="ucLead">Mọi thứ vốn phải copy–paste tay từng người, từng đơn vị, từng dòng — nạp một lần, xuất ra cả xấp.</p>
+        <p data-t="ucLead">Cùng một mẫu văn bản, chỉ khác vài dòng thông tin: nạp một lần, xuất ra cả xấp.</p>
       </div>
-      <ul class="usecases">
-        <li class="uc" data-t="uc1">Giấy mời, thư mời họp</li>
-        <li class="uc" data-t="uc2">Hợp đồng, phụ lục theo mẫu</li>
-        <li class="uc" data-t="uc3">Quyết định, thông báo</li>
-        <li class="uc" data-t="uc4">Phiếu lương, phiếu thu</li>
-        <li class="uc" data-t="uc5">Giấy chứng nhận, bằng khen</li>
-        <li class="uc" data-t="uc6">Thư ngỏ gửi khách hàng</li>
-        <li class="uc" data-t="uc7">Biên bản bàn giao</li>
+      <ul class="usecases reveal-group">
+        <li class="uc reveal-fade" data-t="uc1">Giấy mời, thư mời họp</li>
+        <li class="uc reveal-fade" data-t="uc2">Hợp đồng, phụ lục theo mẫu</li>
+        <li class="uc reveal-fade" data-t="uc3">Quyết định, thông báo</li>
+        <li class="uc reveal-fade" data-t="uc4">Phiếu lương, phiếu thu</li>
+        <li class="uc reveal-fade" data-t="uc5">Giấy chứng nhận, bằng khen</li>
+        <li class="uc reveal-fade" data-t="uc6">Thư ngỏ gửi khách hàng</li>
+        <li class="uc reveal-fade" data-t="uc7">Biên bản bàn giao</li>
       </ul>
     </div>
   </section>
@@ -426,109 +510,127 @@ footer{border-top:1px solid var(--line); background:var(--surface)}
   <!-- ============================ HƯỚNG DẪN ============================ -->
   <section id="huong-dan">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <div class="eyebrow" data-t="stepsEyebrow">Hướng dẫn sử dụng</div>
         <h2 data-t="stepsTitle">Bốn bước, chừng một phút</h2>
-        <p data-th="stepsLead">Muốn thử ngay mà chưa có dữ liệu: trong thư mục có sẵn <code>sample_data.xlsx</code> và <code>sample_template.docx</code>, kéo thẳng vào app là chạy.</p>
+        <p data-th="stepsLead">Muốn thử ngay mà chưa có dữ liệu: tải <a href="sample_data.xlsx" download>dữ liệu mẫu</a> và <a href="sample_template.docx" download>template mẫu</a>, kéo thẳng vào app là chạy.</p>
       </div>
 
-      <div class="steps">
+      <!-- ảnh chụp app thật, đánh số đúng bốn ô người dùng sẽ chạm vào.
+           Nền app trùng màu nền trang nên ảnh phải có khung cửa sổ + quầng sáng phía sau
+           thì mới tách ra được. -->
+      <figure class="guideshot reveal">
+        <div class="shotframe">
+          <div class="shotbar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="assets/guide-vi.webp" width="2144" height="1439" loading="lazy" decoding="async"
+               alt="Giao diện SheetDocs: ô 1 nạp Excel, ô 2 nạp template Word, ô 3 xem trước, ô 4 nút xuất .zip"
+               data-ta="src:guideShotSrc;alt:guideShotAlt">
+        </div>
+      </figure>
 
-        <!-- bước 1 -->
-        <article class="stepcard">
-          <span class="num">1</span>
-          <div class="body">
-            <h3 data-t="g1Title">Nạp danh sách Excel</h3>
-            <p data-th="g1Desc">Kéo thả file vào ô số 1, hoặc bấm vào ô để chọn. Nhận <code>.xlsx</code>, <code>.xls</code> và <code>.csv</code>.</p>
-            <ul class="bullets">
-              <li data-th="g1b1"><b>Dòng đầu tiên phải là tiêu đề cột.</b> Tên cột chính là tên biến bạn sẽ dùng trong Word.</li>
-              <li data-th="g1b2">File nhiều sheet thì có ô <b>Sheet đang dùng</b> để chọn — đổi sheet là mọi thứ tính lại ngay.</li>
-              <li data-th="g1b3">App báo lại <b>số dòng · số cột</b>, và cảnh báo nếu có cột thiếu tiêu đề hoặc tên cột có dấu cách.</li>
-              <li data-th="g1b4">Mở mục <b>Các cột đọc được</b> để xem toàn bộ tên cột — xanh là có dùng trong template, xám là không.</li>
-            </ul>
-          </div>
-          <div class="aside">
-            <b data-t="g1AsideT">Giá trị được đọc thế nào</b>
-            <p data-t="g1AsideB">Lấy đúng như Excel đang hiển thị. Muốn ngày ra dạng 14/08/2026 hay tiền có dấu phân cách nghìn, cứ định dạng cột đó trong Excel, SheetDocs điền đúng như bạn thấy.</p>
-          </div>
-        </article>
+      <!-- Bốn bước gộp làm một: tiêu đề + tóm tắt luôn nhìn thấy, ai vướng bước nào
+           thì mở đúng bước đó. Trước đây tiêu đề bị lặp hai lần và muốn xem chi tiết
+           một bước thì phải mở cả bốn. -->
+      <ol class="steplist reveal-group">
 
-        <!-- bước 2 -->
-        <article class="stepcard">
-          <span class="num">2</span>
-          <div class="body">
-            <h3 data-t="g2Title">Nạp template Word</h3>
-            <p data-th="g2Desc">Một file <code>.docx</code> bình thường: chỗ nào cần điền thì viết <code>{TênCột}</code>. Toàn bộ font, bảng biểu, header/footer của file mẫu được giữ nguyên.</p>
-            <ul class="bullets">
-              <li data-th="g2b1">Nạp xong, thanh <b>x/y khớp</b> cho biết bao nhiêu placeholder trong Word tìm thấy cột tương ứng trong Excel.</li>
-              <li data-th="g2b2">Chip <b>xanh</b> = khớp cột Excel. Chip <b>đỏ</b> = chưa có cột tương ứng, chỗ đó sẽ để trống khi xuất.</li>
-              <li data-th="g2b3">Số của bước chuyển thành <b>✓</b> khi xong, thành <b>!</b> đỏ nếu còn placeholder chưa khớp — nhìn là biết còn sót.</li>
-              <li data-th="g2b4">Placeholder viết trong bảng, trong header/footer, trong text box đều được quét.</li>
-            </ul>
-          </div>
-          <div class="aside">
-            <b data-t="g2AsideT">Ba lỗi hay gặp</b>
-            <ul>
-              <li><span class="k">1.</span> <span data-t="g2Aside1">Sai hoa/thường: {hoten} ≠ {HoTen}</span></li>
-              <li><span class="k">2.</span> <span data-t="g2Aside2">Thừa khoảng trắng trong tên cột Excel</span></li>
-              <li><span class="k">3.</span> <span data-t="g2Aside3">File .doc cũ — hãy Save As sang .docx</span></li>
-            </ul>
-          </div>
-        </article>
+        <li class="reveal">
+          <details class="step">
+            <summary>
+              <span class="qnum">1</span>
+              <span class="stext">
+                <b data-t="g1Title">Nạp danh sách Excel</b>
+                <span data-th="qs1">Kéo file vào ô số 1 — dòng đầu tiên phải là tiêu đề cột.</span>
+              </span>
+            </summary>
+            <div class="sbody">
+              <ul class="bullets">
+                <li data-th="g1b2">File nhiều sheet thì có ô <b>Sheet đang dùng</b> để chọn — đổi sheet là mọi thứ tính lại ngay.</li>
+                <li data-th="g1b3">App báo lại <b>số dòng · số cột</b>, và cảnh báo nếu có cột thiếu tiêu đề hoặc tên cột có dấu cách.</li>
+                <li data-th="g1b4">Mở mục <b>Các cột đọc được</b> để xem toàn bộ tên cột — xanh là có dùng trong template, xám là không.</li>
+              </ul>
+            </div>
+          </details>
+        </li>
 
-        <!-- bước 3 -->
-        <article class="stepcard">
-          <span class="num">3</span>
-          <div class="body">
-            <h3 data-t="g3Title">Xem trước và đặt tên file</h3>
-            <p data-t="g3Desc">Khung bên phải hiện luôn văn bản đã điền của dòng đang chọn, chỗ vừa điền được tô sáng để bạn soi lại.</p>
-            <ul class="bullets">
-              <li data-th="g3b1">Bấm <b>‹ ›</b> hoặc phím <span class="kbd">←</span> <span class="kbd">→</span> để duyệt qua từng dòng trước khi xuất hàng loạt.</li>
-              <li data-th="g3b2">Ô <b>Quy tắc đặt tên file</b> ở ngay dưới; app tự gợi ý một quy tắc từ các cột kiểu mã số / họ tên.</li>
-              <li data-th="g3b3">Ngay dưới ô đó là <b>tên file của dòng đang xem</b> — sửa quy tắc là thấy đổi liền, không phải xuất ra mới biết.</li>
-              <li data-th="g3b4">Khung xem trước dính theo màn hình: sửa bên trái, kết quả bên phải đổi ngay, không phải cuộn.</li>
-            </ul>
-          </div>
-          <div class="aside">
-            <b data-t="g3AsideT">Sửa file rồi tải lại</b>
-            <p data-th="g3AsideB">Mỗi ô file có nút <b>Tải lại</b>. Sửa Excel/Word trong Office, lưu, bấm Tải lại là đọc bản mới — sheet và dòng đang xem giữ nguyên, không phải chọn lại file.</p>
-          </div>
-        </article>
+        <li class="reveal">
+          <details class="step">
+            <summary>
+              <span class="qnum">2</span>
+              <span class="stext">
+                <b data-t="g2Title">Nạp template Word</b>
+                <span data-th="qs2">Kéo file <code>.docx</code> vào ô số 2 — chỗ cần điền viết <code>{TênCột}</code>.</span>
+              </span>
+            </summary>
+            <div class="sbody sbody-two">
+              <ul class="bullets">
+                <li data-th="g2b1">Nạp xong, thanh <b>x/y khớp</b> cho biết bao nhiêu placeholder trong Word tìm thấy cột tương ứng trong Excel.</li>
+                <li data-th="g2b2">Chip <b>xanh</b> = khớp cột Excel. Chip <b>đỏ</b> = chưa có cột tương ứng, chỗ đó sẽ để trống khi xuất.</li>
+                <li data-th="g2b4">Placeholder viết trong bảng, trong header/footer, trong text box đều được quét.</li>
+              </ul>
+              <div class="aside">
+                <b data-t="g2AsideT">Ba lỗi hay gặp</b>
+                <ul>
+                  <li><span class="k">1.</span> <span data-t="g2Aside1">Sai hoa/thường: {hoten} ≠ {HoTen}</span></li>
+                  <li><span class="k">2.</span> <span data-t="g2Aside2">Thừa khoảng trắng trong tên cột Excel</span></li>
+                  <li><span class="k">3.</span> <span data-t="g2Aside3">File .doc cũ — hãy Save As sang .docx</span></li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </li>
 
-        <!-- bước 4 -->
-        <article class="stepcard">
-          <span class="num">4</span>
-          <div class="body">
-            <h3 data-t="g4Title">Xuất ra .zip</h3>
-            <p data-th="g4Desc">Bấm <b>Tạo … & tải .zip</b> — app chạy qua từng dòng, dựng file .docx, nén lại rồi trình duyệt tự tải về.</p>
-            <ul class="bullets">
-              <li data-th="g4b1">Phím tắt <span class="kbd">⌘/Ctrl</span> + <span class="kbd">Enter</span> để xuất tất cả.</li>
-              <li data-th="g4b2">Nút <b>Tạo file này & tải .docx</b> chỉ xuất riêng file đang xem — tiện kiểm tra trước khi chạy cả danh sách.</li>
-              <li data-th="g4b3">Xuất xong app báo <b>đã xuất bao nhiêu/bao nhiêu file</b>, và liệt kê số dòng bị lỗi nếu có.</li>
-              <li data-th="g4b4">Danh sách vài trăm dòng thì khâu nén .zip mất một lúc — app có thanh tiến trình, cứ để yên cho nó chạy.</li>
-            </ul>
-          </div>
-          <div class="aside">
-            <b data-t="g4AsideT">Xuất ra PDF?</b>
-            <p data-t="g4AsideB">SheetDocs xuất .docx. Cần PDF thì mở thư mục vừa giải nén, chọn hết file rồi dùng Word (In → Microsoft Print to PDF) hoặc chức năng chuyển hàng loạt của Office.</p>
-          </div>
-        </article>
+        <li class="reveal">
+          <details class="step">
+            <summary>
+              <span class="qnum">3</span>
+              <span class="stext">
+                <b data-t="g3Title">Xem trước và đặt tên file</b>
+                <span data-th="qs3">Duyệt từng dòng, chỉnh <b>quy tắc đặt tên file</b> nếu cần.</span>
+              </span>
+            </summary>
+            <div class="sbody">
+              <ul class="bullets">
+                <li data-th="g3b1">Bấm <b>‹ ›</b> hoặc phím <span class="kbd">←</span> <span class="kbd">→</span> để duyệt qua từng dòng trước khi xuất hàng loạt.</li>
+                <li data-th="g3b2">Ô <b>Quy tắc đặt tên file</b> ở ngay dưới; app tự gợi ý một quy tắc từ các cột kiểu mã số / họ tên.</li>
+                <li data-th="g3b3">Ngay dưới ô đó là <b>tên file của dòng đang xem</b> — sửa quy tắc là thấy đổi liền, không phải xuất ra mới biết.</li>
+              </ul>
+            </div>
+          </details>
+        </li>
 
-      </div>
+        <li class="reveal">
+          <details class="step">
+            <summary>
+              <span class="qnum">4</span>
+              <span class="stext">
+                <b data-t="g4Title">Xuất ra .zip</b>
+                <span data-th="qs4">Bấm <b>Tạo tất cả &amp; tải .zip</b>. Xong.</span>
+              </span>
+            </summary>
+            <div class="sbody">
+              <ul class="bullets">
+                <li data-th="g4b2">Nút <b>Tạo file này &amp; tải .docx</b> chỉ xuất riêng file đang xem — tiện kiểm tra trước khi chạy cả danh sách.</li>
+                <li data-th="g4b3">Xuất xong app báo <b>đã xuất bao nhiêu/bao nhiêu file</b>, và liệt kê số dòng bị lỗi nếu có.</li>
+              </ul>
+            </div>
+          </details>
+        </li>
+
+      </ol>
     </div>
   </section>
 
   <!-- ============================ CÚ PHÁP ============================ -->
   <section id="cu-phap">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <div class="eyebrow" data-t="synEyebrow">Cú pháp template</div>
         <h2 data-t="synTitle">Tên cột Excel đặt trong ngoặc nhọn</h2>
         <p data-t="synLead">Chỉ có một quy tắc cần nhớ: viết đúng tên cột vào giữa { }. Không có cú pháp nào khác phải học.</p>
       </div>
 
-      <div class="example">
-        <div>
+      <div class="example reveal-group">
+        <div class="reveal">
           <div class="datatable">
             <table data-th="exTable">
               <thead><tr><th>MaSo</th><th>HoTen</th><th>DonVi</th><th>NgayCap</th></tr></thead>
@@ -544,7 +646,7 @@ footer{border-top:1px solid var(--line); background:var(--surface)}
           </div>
         </div>
 
-        <div>
+        <div class="reveal">
           <div class="paperbox">
             <div class="cap" data-t="capTpl">Template Word bạn soạn</div>
             <div class="paper" data-th="tplBody">
@@ -564,13 +666,13 @@ footer{border-top:1px solid var(--line); background:var(--surface)}
         </div>
       </div>
 
-      <ul class="rules">
-        <li><b data-t="r1T">Phân biệt hoa thường</b><span data-th="r1B"><code>{HoTen}</code> và <code>{hoten}</code> là hai thứ khác nhau. Cách chắc nhất: copy tên cột từ Excel dán thẳng vào Word.</span></li>
-        <li><b data-t="r2T">Tránh dấu cách trong tên cột</b><span data-th="r2B">Đặt <code>HoTen</code> thay vì <code>Ho Ten</code>. App có cảnh báo riêng khi phát hiện tên cột chứa dấu cách.</span></li>
-        <li><b data-t="r3T">Thiếu cột thì để trống</b><span data-t="r3B">Placeholder không có cột tương ứng sẽ ra khoảng trắng, không bao giờ in chữ "undefined" vào văn bản.</span></li>
-        <li><b data-t="r4T">Chỉ thay chữ, giữ nguyên trình bày</b><span data-t="r4B">Font, cỡ chữ, in đậm, bảng, header/footer của template được giữ y nguyên. SheetDocs chỉ thay phần chữ trong ngoặc.</span></li>
-        <li><b data-t="r5T">Một placeholder dùng nhiều lần</b><span data-t="r5B">Cùng một tên cột có thể xuất hiện bao nhiêu chỗ tuỳ ý trong template, chỗ nào cũng được điền.</span></li>
-        <li><b data-t="r6T">Chưa hỗ trợ bảng lặp và ảnh</b><span data-t="r6B">Hiện chỉ thay text đơn giản. Bảng lặp theo danh sách hay chèn ảnh động thì cần mở rộng thêm.</span></li>
+      <ul class="rules reveal-group">
+        <li class="reveal-fade"><b data-t="r1T">Phân biệt hoa thường</b><span data-th="r1B"><code>{HoTen}</code> và <code>{hoten}</code> là hai thứ khác nhau. Cách chắc nhất: copy tên cột từ Excel dán thẳng vào Word.</span></li>
+        <li class="reveal-fade"><b data-t="r2T">Tránh dấu cách trong tên cột</b><span data-th="r2B">Đặt <code>HoTen</code> thay vì <code>Ho Ten</code>. App có cảnh báo riêng khi phát hiện tên cột chứa dấu cách.</span></li>
+        <li class="reveal-fade"><b data-t="r3T">Thiếu cột thì để trống</b><span data-t="r3B">Placeholder không có cột tương ứng sẽ ra khoảng trắng, không bao giờ in chữ "undefined" vào văn bản.</span></li>
+        <li class="reveal-fade"><b data-t="r4T">Chỉ thay chữ, giữ nguyên trình bày</b><span data-t="r4B">Font, cỡ chữ, in đậm, bảng, header/footer của template được giữ y nguyên. SheetDocs chỉ thay phần chữ trong ngoặc.</span></li>
+        <li class="reveal-fade"><b data-t="r5T">Một placeholder dùng nhiều lần</b><span data-t="r5B">Cùng một tên cột có thể xuất hiện bao nhiêu chỗ tuỳ ý trong template, chỗ nào cũng được điền.</span></li>
+        <li class="reveal-fade"><b data-t="r6T">Chưa hỗ trợ bảng lặp và ảnh</b><span data-t="r6B">Hiện chỉ thay text đơn giản. Bảng lặp theo danh sách hay chèn ảnh động thì cần mở rộng thêm.</span></li>
       </ul>
     </div>
   </section>
@@ -578,13 +680,13 @@ footer{border-top:1px solid var(--line); background:var(--surface)}
   <!-- ============================ ĐẶT TÊN FILE ============================ -->
   <section id="dat-ten">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <div class="eyebrow" data-t="nmEyebrow">Đặt tên file đầu ra</div>
         <h2 data-t="nmTitle">Quy tắc đặt tên cũng dùng token { }</h2>
         <p data-th="nmLead">Ví dụ <code>{MaSo}_{HoTen}</code> cho ra <code>001_Nguyễn Văn An.docx</code>. Phần chữ nằm ngoài ngoặc được giữ nguyên, nên cứ thoải mái viết <code>QĐ-{MaSo}-2026</code>.</p>
       </div>
 
-      <div class="datatable" style="max-width:820px">
+      <div class="datatable reveal" style="max-width:820px">
         <table data-th="nmTable">
           <thead><tr><th>Token</th><th>Cho ra</th><th>Ví dụ</th></tr></thead>
           <tbody>
@@ -595,11 +697,11 @@ footer{border-top:1px solid var(--line); background:var(--surface)}
         </table>
       </div>
 
-      <ul class="rules">
-        <li><b data-t="n1T">Ký tự cấm bị loại tự động</b><span data-th="n1B">Các ký tự <code>\ / : * ? " &lt; &gt; |</code> không hợp lệ trong tên file nên sẽ bị bỏ đi, khỏi lo hỏng file zip.</span></li>
-        <li><b data-t="n2T">Trùng tên thì thêm hậu tố</b><span data-th="n2B">Hai dòng ra cùng một tên thì file thứ hai thành <code>…_2.docx</code>, thứ ba thành <code>…_3.docx</code>.</span></li>
-        <li><b data-t="n3T">Tên rỗng có phương án dự phòng</b><span data-th="n3B">Nếu quy tắc cho ra chuỗi rỗng (ô trống chẳng hạn), file được đặt là <code>file_1.docx</code>, <code>file_2.docx</code>…</span></li>
-        <li><b data-t="n4T">App gợi ý sẵn một quy tắc</b><span data-t="n4B">Nạp Excel xong, app tự dò cột kiểu mã số và cột kiểu họ tên rồi điền sẵn quy tắc — sửa lại hay giữ nguyên tuỳ bạn.</span></li>
+      <ul class="rules reveal-group">
+        <li class="reveal-fade"><b data-t="n1T">Ký tự cấm bị loại tự động</b><span data-th="n1B">Các ký tự <code>\ / : * ? " &lt; &gt; |</code> không hợp lệ trong tên file nên sẽ bị bỏ đi, khỏi lo hỏng file zip.</span></li>
+        <li class="reveal-fade"><b data-t="n2T">Trùng tên thì thêm hậu tố</b><span data-th="n2B">Hai dòng ra cùng một tên thì file thứ hai thành <code>…_2.docx</code>, thứ ba thành <code>…_3.docx</code>.</span></li>
+        <li class="reveal-fade"><b data-t="n3T">Tên rỗng có phương án dự phòng</b><span data-th="n3B">Nếu quy tắc cho ra chuỗi rỗng (ô trống chẳng hạn), file được đặt là <code>file_1.docx</code>, <code>file_2.docx</code>…</span></li>
+        <li class="reveal-fade"><b data-t="n4T">App gợi ý sẵn một quy tắc</b><span data-t="n4B">Nạp Excel xong, app tự dò cột kiểu mã số và cột kiểu họ tên rồi điền sẵn quy tắc — sửa lại hay giữ nguyên tuỳ bạn.</span></li>
       </ul>
     </div>
   </section>
@@ -607,37 +709,37 @@ footer{border-top:1px solid var(--line); background:var(--surface)}
   <!-- ============================ MẸO ============================ -->
   <section>
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <div class="eyebrow" data-t="tipEyebrow">Đáng biết</div>
         <h2 data-t="tipTitle">Vài thứ giúp bạn nhanh hơn</h2>
       </div>
-      <div class="tips">
-        <div class="tip">
+      <div class="tips reveal-group">
+        <div class="tip reveal-fade">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg></div>
           <h3 data-t="t1T">Phím tắt</h3>
           <p data-th="t1B"><span class="kbd">←</span> <span class="kbd">→</span> đổi dòng xem trước, <span class="kbd">⌘/Ctrl</span> + <span class="kbd">Enter</span> xuất tất cả.</p>
         </div>
-        <div class="tip">
+        <div class="tip reveal-fade">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11A8 8 0 0 0 6.3 5.7L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 13.7 5.3L20 16"/><path d="M20 20v-4h-4"/></svg></div>
           <h3 data-t="t2T">Nút Tải lại</h3>
           <p data-t="t2B">Sửa file trong Office rồi bấm Tải lại là đọc bản mới ngay. Chắc ăn nhất trên Chrome và Edge; trình duyệt khác có thể mời bạn chọn lại file.</p>
         </div>
-        <div class="tip">
+        <div class="tip reveal-fade">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg></div>
           <h3 data-t="t3T">Thanh đo mức khớp</h3>
           <p data-t="t3B">Chỉ số x/y khớp và màu của chip cho biết ngay template với bảng tính đã ăn khớp chưa, trước khi bạn xuất cả trăm file.</p>
         </div>
-        <div class="tip">
+        <div class="tip reveal-fade">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg></div>
           <h3 data-t="t4T">Song ngữ, đổi giữa chừng cũng được</h3>
           <p data-t="t4B">Công tắc VI / EN dịch toàn bộ trang, kể cả thông báo lỗi. Đổi ngôn ngữ không mất trạng thái: file đã nạp, sheet, dòng đang xem đều giữ nguyên.</p>
         </div>
-        <div class="tip">
+        <div class="tip reveal-fade">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
           <h3 data-t="t5T">Không có gì được gửi đi</h3>
-          <p data-t="t5B">Excel, Word và kết quả đều nằm trong bộ nhớ trình duyệt. Rút mạng ra vẫn chạy — hợp với dữ liệu nhân sự, lương, hợp đồng.</p>
+          <p data-t="t5B">Excel, Word và kết quả đều nằm trong bộ nhớ trình duyệt, không gửi đi đâu — hợp với dữ liệu nhân sự, lương, hợp đồng.</p>
         </div>
-        <div class="tip">
+        <div class="tip reveal-fade">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M5 19h14"/></svg></div>
           <h3 data-t="t6T">Thử một dòng trước</h3>
           <p data-t="t6B">Với danh sách dài, dùng nút "Tạo file này & tải .docx" xuất thử một file, mở ra ngó qua rồi hẵng chạy cả danh sách.</p>
@@ -649,41 +751,41 @@ footer{border-top:1px solid var(--line); background:var(--surface)}
   <!-- ============================ HỎI ĐÁP ============================ -->
   <section id="hoi-dap">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <div class="eyebrow" data-t="faqEyebrow">Hỏi đáp &amp; xử lý sự cố</div>
         <h2 data-t="faqTitle">Khi có gì đó không như ý</h2>
       </div>
 
-      <div class="faq">
-        <details class="q">
+      <div class="faq reveal-group">
+        <details class="q reveal">
           <summary data-t="q1">Placeholder hiện chip đỏ, số bước thành dấu ! — sao vậy?</summary>
           <div class="a" data-th="a1"><p>Nghĩa là placeholder đó không tìm thấy cột nào trùng tên trong Excel, và khi xuất chỗ đó sẽ để trống. Kiểm tra theo thứ tự: sai hoa/thường, thừa khoảng trắng đầu/cuối tên cột, hoặc đang chọn nhầm sheet.</p><p>Cách nhanh nhất là copy tên cột từ Excel dán vào Word, sửa xong bấm <b>Tải lại</b> ở ô số 2.</p></div>
         </details>
-        <details class="q">
+        <details class="q reveal">
           <summary data-t="q2">App báo "Chưa tìm thấy placeholder nào"</summary>
           <div class="a" data-th="a2"><p>Template không có chỗ nào viết dạng <code>{ }</code>. Kiểm tra xem có gõ nhầm ngoặc vuông <code>[ ]</code> hay ngoặc kép không, và file phải là <code>.docx</code> — file <code>.doc</code> đời cũ thì mở bằng Word rồi Save As sang .docx.</p></div>
         </details>
-        <details class="q">
+        <details class="q reveal">
           <summary data-t="q3">App báo template có lỗi cú pháp</summary>
           <div class="a" data-th="a3"><p>Thường do một thẻ <code>{ }</code> viết thiếu một bên ngoặc, hoặc lồng nhau kiểu <code>{a{b}}</code>. Thông báo có kèm tên thẻ gây lỗi — sửa trong Word rồi bấm Tải lại.</p></div>
         </details>
-        <details class="q">
+        <details class="q reveal">
           <summary data-t="q4">Ngày tháng hoặc số hiện sai định dạng</summary>
           <div class="a" data-th="a4"><p>SheetDocs lấy giá trị <b>đúng như Excel đang hiển thị</b>. Vậy nên muốn ra 14/08/2026 hay 1.500.000 thì định dạng cột đó trong Excel cho đúng, lưu lại rồi bấm Tải lại — không cần đụng gì đến template.</p></div>
         </details>
-        <details class="q">
+        <details class="q reveal">
           <summary data-t="q5">Xuất được bao nhiêu file một lúc?</summary>
           <div class="a" data-th="a5"><p>Không có giới hạn cứng, nhưng mọi thứ chạy bằng RAM của máy bạn: vài trăm dòng thì thoải mái, đến hàng nghìn thì khâu nén .zip sẽ lâu và ngốn bộ nhớ. Danh sách rất lớn thì nên chia làm vài đợt.</p></div>
         </details>
-        <details class="q">
+        <details class="q reveal">
           <summary data-t="q6">Dữ liệu của tôi có bị gửi đi đâu không?</summary>
-          <div class="a" data-th="a6"><p>Không. Toàn bộ việc đọc Excel, điền Word và nén zip diễn ra trong trình duyệt; app không gọi mạng để gửi dữ liệu đi đâu cả. Muốn chắc chắn thì ngắt mạng rồi mở file — vẫn chạy bình thường.</p></div>
+          <div class="a" data-th="a6"><p>Không. Toàn bộ việc đọc Excel, điền Word và nén zip diễn ra trong trình duyệt; app không gọi mạng để gửi dữ liệu đi đâu cả, cũng không lưu lại bản sao nào.</p></div>
         </details>
-        <details class="q">
+        <details class="q reveal">
           <summary data-t="q7">Chạy được trên trình duyệt nào, điện thoại có được không?</summary>
           <div class="a" data-th="a7"><p>Chrome, Edge, Firefox và Safari bản mới đều chạy. Dưới 1080px giao diện tự gộp về một cột nên dùng trên máy tính bảng hay điện thoại vẫn được, chỉ là kéo thả file thì máy tính vẫn tiện hơn.</p></div>
         </details>
-        <details class="q">
+        <details class="q reveal">
           <summary data-t="q8">Có xuất thẳng ra PDF được không?</summary>
           <div class="a" data-th="a8"><p>Hiện chưa. Đầu ra là .docx để bạn còn sửa lại được. Cần PDF thì giải nén rồi dùng Word chuyển hàng loạt.</p></div>
         </details>
@@ -694,28 +796,18 @@ footer{border-top:1px solid var(--line); background:var(--surface)}
   <!-- ============================ TRIỂN KHAI & KỸ THUẬT ============================ -->
   <section>
     <div class="wrap">
-      <div class="sec-head">
-        <div class="eyebrow" data-t="techEyebrow">Cài đặt &amp; kỹ thuật</div>
-        <h2 data-t="techTitle">Một file tĩnh, không build, không backend</h2>
+      <div class="sec-head reveal">
+        <div class="eyebrow" data-t="techEyebrow">Quyền riêng tư</div>
+        <h2 data-t="techTitle">Dữ liệu của bạn không rời khỏi máy</h2>
       </div>
-      <div class="two">
-        <div class="block">
-          <h3 data-t="dep1T">Dùng trên máy</h3>
-          <p data-th="dep1B">Tải <code>app.html</code> về rồi nháy đúp là xong — không cần cài gì, không cần Internet. Để trong thư mục dùng chung của phòng thì ai cũng mở được.</p>
+      <div class="two reveal-group">
+        <div class="block reveal-fade">
+          <h3 data-t="dep1T">Không có server nào cả</h3>
+          <p data-th="dep1B">Bảng tính, template và kết quả bạn nạp vào chỉ nằm trong bộ nhớ trình duyệt của chính bạn. Không tài khoản, không ai khác nhìn thấy dữ liệu.</p>
         </div>
-        <div class="block">
-          <h3 data-t="dep2T">Đưa lên web</h3>
-          <p data-th="dep2B">Kéo <code>app.html</code> lên GitHub Pages, Netlify, Vercel hay bất kỳ web server nào. Chỉ một file tĩnh, không có bước build, không có backend để trông coi.</p>
-        </div>
-        <div class="block">
-          <h3 data-t="dep3T">Bên dưới chạy bằng gì</h3>
-          <ul class="stacklist">
-            <li><span class="k">SheetJS</span> <span data-t="st1">đọc .xlsx / .xls / .csv</span></li>
-            <li><span class="k">docxtemplater</span> <span data-t="st2">điền giá trị vào file Word</span></li>
-            <li><span class="k">PizZip</span> <span data-t="st3">mở và ghi lại cấu trúc .docx</span></li>
-            <li><span class="k">JSZip</span> <span data-t="st4">đóng gói kết quả thành .zip</span></li>
-          </ul>
-          <p style="margin-top:12px" data-t="stNote">Tất cả nhúng thẳng trong file HTML — kể cả phông chữ. Lúc chạy trang không gọi ra CDN nào, không có request nào rời khỏi máy bạn.</p>
+        <div class="block reveal-fade">
+          <h3 data-t="dep2T">Không lưu, không theo dõi</h3>
+          <p data-th="dep2B">Trang không giữ bản sao dữ liệu của bạn, không cookie theo dõi, không thống kê hành vi. Đóng tab là bảng tính và kết quả rời khỏi bộ nhớ — chỉ lựa chọn ngôn ngữ và quy tắc đặt tên được nhớ cho lần sau.</p>
         </div>
       </div>
     </div>
@@ -723,10 +815,10 @@ footer{border-top:1px solid var(--line); background:var(--surface)}
 
   <!-- ============================ CLOSING ============================ -->
   <section class="closing">
-    <div class="wrap">
-      <h2 data-t="endTitle">Nạp hai file, xong việc.</h2>
-      <p data-t="endLead">Không đăng ký, không cài đặt, không có gì phải cấu hình. Mở lên là dùng được ngay.</p>
-      <div class="cta">
+    <div class="wrap reveal-group">
+      <h2 class="reveal" data-t="endTitle">Nạp hai file, xong việc.</h2>
+      <p class="reveal" data-t="endLead">Không đăng ký, không cài đặt, không có gì phải cấu hình. Mở lên là dùng được ngay.</p>
+      <div class="cta reveal">
         <a class="btn btn-primary" href="app.html">
           <span data-t="ctaOpen2">Mở SheetDocs</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></svg>
@@ -771,11 +863,11 @@ footer{border-top:1px solid var(--line); background:var(--surface)}
       navGuide:"Hướng dẫn", navSyntax:"Cú pháp", navNaming:"Đặt tên file", navFaq:"Hỏi đáp",
       navOpen:"Mở ứng dụng",
 
-      heroKicker:"Một file HTML · chạy trong trình duyệt · không server",
+      heroKicker:"Hết copy–paste từng người, từng dòng",
       heroTitle:"Một danh sách Excel,<br><em>mỗi dòng một file Word.</em>",
       heroLead:"SheetDocs đọc bảng tính của bạn, điền vào một template Word theo tên cột, rồi trả về mỗi dòng một file .docx — tất cả gói trong một file .zip. Không tài khoản, không cài đặt, không có gì rời khỏi máy bạn.",
       ctaOpen:"Mở SheetDocs", ctaGuide:"Xem hướng dẫn 4 bước",
-      badge1:"Dữ liệu không rời khỏi máy", badge2:"Dùng được offline", badge3:"Song ngữ VI / EN",
+      badge1:"Dữ liệu không rời khỏi máy", badge2:"Giữ nguyên trình bày Word", badge3:"Song ngữ VI / EN",
       flowXlsx:"danh sách .xlsx", flowTpl:"template .docx",
       flowTable:"<tr><th>MaSo</th><th>HoTen</th></tr>"+
                 "<tr><td>001</td><td>Nguyễn Văn An</td></tr>"+
@@ -789,29 +881,29 @@ footer{border-top:1px solid var(--line); background:var(--surface)}
 
       ucEyebrow:"Hợp với việc gì",
       ucTitle:"Khi bạn phải làm cùng một văn bản cho cả một danh sách",
-      ucLead:"Mọi thứ vốn phải copy–paste tay từng người, từng đơn vị, từng dòng — nạp một lần, xuất ra cả xấp.",
+      ucLead:"Cùng một mẫu văn bản, chỉ khác vài dòng thông tin: nạp một lần, xuất ra cả xấp.",
       uc1:"Giấy mời, thư mời họp", uc2:"Hợp đồng, phụ lục theo mẫu", uc3:"Quyết định, thông báo",
       uc4:"Phiếu lương, phiếu thu", uc5:"Giấy chứng nhận, bằng khen",
       uc6:"Thư ngỏ gửi khách hàng", uc7:"Biên bản bàn giao",
 
       stepsEyebrow:"Hướng dẫn sử dụng",
       stepsTitle:"Bốn bước, chừng một phút",
-      stepsLead:'Muốn thử ngay mà chưa có dữ liệu: trong thư mục có sẵn <code>sample_data.xlsx</code> và <code>sample_template.docx</code>, kéo thẳng vào app là chạy.',
+      stepsLead:'Muốn thử ngay mà chưa có dữ liệu: tải <a href="sample_data.xlsx" download>dữ liệu mẫu</a> và <a href="sample_template.docx" download>template mẫu</a>, kéo thẳng vào app là chạy.',
 
+      guideShotSrc:"assets/guide-vi.webp",
+      guideShotAlt:"Giao diện SheetDocs: ô 1 nạp Excel, ô 2 nạp template Word, ô 3 xem trước, ô 4 nút xuất .zip",
+      qs1:"Kéo file vào ô số 1 — dòng đầu tiên phải là tiêu đề cột.",
+      qs2:'Kéo file <code>.docx</code> vào ô số 2 — chỗ cần điền viết <code>{TênCột}</code>.',
+      qs3:"Duyệt từng dòng, chỉnh <b>quy tắc đặt tên file</b> nếu cần.",
+      qs4:"Bấm <b>Tạo tất cả &amp; tải .zip</b>. Xong.",
       g1Title:"Nạp danh sách Excel",
-      g1Desc:'Kéo thả file vào ô số 1, hoặc bấm vào ô để chọn. Nhận <code>.xlsx</code>, <code>.xls</code> và <code>.csv</code>.',
-      g1b1:"<b>Dòng đầu tiên phải là tiêu đề cột.</b> Tên cột chính là tên biến bạn sẽ dùng trong Word.",
       g1b2:"File nhiều sheet thì có ô <b>Sheet đang dùng</b> để chọn — đổi sheet là mọi thứ tính lại ngay.",
       g1b3:"App báo lại <b>số dòng · số cột</b>, và cảnh báo nếu có cột thiếu tiêu đề hoặc tên cột có dấu cách.",
       g1b4:"Mở mục <b>Các cột đọc được</b> để xem toàn bộ tên cột — xanh là có dùng trong template, xám là không.",
-      g1AsideT:"Giá trị được đọc thế nào",
-      g1AsideB:"Lấy đúng như Excel đang hiển thị. Muốn ngày ra dạng 14/08/2026 hay tiền có dấu phân cách nghìn, cứ định dạng cột đó trong Excel, SheetDocs điền đúng như bạn thấy.",
 
       g2Title:"Nạp template Word",
-      g2Desc:'Một file <code>.docx</code> bình thường: chỗ nào cần điền thì viết <code>{TênCột}</code>. Toàn bộ font, bảng biểu, header/footer của file mẫu được giữ nguyên.',
       g2b1:"Nạp xong, thanh <b>x/y khớp</b> cho biết bao nhiêu placeholder trong Word tìm thấy cột tương ứng trong Excel.",
       g2b2:"Chip <b>xanh</b> = khớp cột Excel. Chip <b>đỏ</b> = chưa có cột tương ứng, chỗ đó sẽ để trống khi xuất.",
-      g2b3:"Số của bước chuyển thành <b>✓</b> khi xong, thành <b>!</b> đỏ nếu còn placeholder chưa khớp — nhìn là biết còn sót.",
       g2b4:"Placeholder viết trong bảng, trong header/footer, trong text box đều được quét.",
       g2AsideT:"Ba lỗi hay gặp",
       g2Aside1:"Sai hoa/thường: {hoten} ≠ {HoTen}",
@@ -819,22 +911,13 @@ footer{border-top:1px solid var(--line); background:var(--surface)}
       g2Aside3:"File .doc cũ — hãy Save As sang .docx",
 
       g3Title:"Xem trước và đặt tên file",
-      g3Desc:"Khung bên phải hiện luôn văn bản đã điền của dòng đang chọn, chỗ vừa điền được tô sáng để bạn soi lại.",
       g3b1:'Bấm <b>‹ ›</b> hoặc phím <span class="kbd">←</span> <span class="kbd">→</span> để duyệt qua từng dòng trước khi xuất hàng loạt.',
       g3b2:"Ô <b>Quy tắc đặt tên file</b> ở ngay dưới; app tự gợi ý một quy tắc từ các cột kiểu mã số / họ tên.",
       g3b3:"Ngay dưới ô đó là <b>tên file của dòng đang xem</b> — sửa quy tắc là thấy đổi liền, không phải xuất ra mới biết.",
-      g3b4:"Khung xem trước dính theo màn hình: sửa bên trái, kết quả bên phải đổi ngay, không phải cuộn.",
-      g3AsideT:"Sửa file rồi tải lại",
-      g3AsideB:"Mỗi ô file có nút <b>Tải lại</b>. Sửa Excel/Word trong Office, lưu, bấm Tải lại là đọc bản mới — sheet và dòng đang xem giữ nguyên, không phải chọn lại file.",
 
       g4Title:"Xuất ra .zip",
-      g4Desc:"Bấm <b>Tạo … &amp; tải .zip</b> — app chạy qua từng dòng, dựng file .docx, nén lại rồi trình duyệt tự tải về.",
-      g4b1:'Phím tắt <span class="kbd">⌘/Ctrl</span> + <span class="kbd">Enter</span> để xuất tất cả.',
       g4b2:"Nút <b>Tạo file này & tải .docx</b> chỉ xuất riêng file đang xem — tiện kiểm tra trước khi chạy cả danh sách.",
       g4b3:"Xuất xong app báo <b>đã xuất bao nhiêu/bao nhiêu file</b>, và liệt kê số dòng bị lỗi nếu có.",
-      g4b4:"Danh sách vài trăm dòng thì khâu nén .zip mất một lúc — app có thanh tiến trình, cứ để yên cho nó chạy.",
-      g4AsideT:"Xuất ra PDF?",
-      g4AsideB:"SheetDocs xuất .docx. Cần PDF thì mở thư mục vừa giải nén, chọn hết file rồi dùng Word (In → Microsoft Print to PDF) hoặc chức năng chuyển hàng loạt của Office.",
 
       synEyebrow:"Cú pháp template",
       synTitle:"Tên cột Excel đặt trong ngoặc nhọn",
@@ -886,7 +969,7 @@ footer{border-top:1px solid var(--line); background:var(--surface)}
       t4T:"Song ngữ, đổi giữa chừng cũng được",
       t4B:"Công tắc VI / EN dịch toàn bộ trang, kể cả thông báo lỗi. Đổi ngôn ngữ không mất trạng thái: file đã nạp, sheet, dòng đang xem đều giữ nguyên.",
       t5T:"Không có gì được gửi đi",
-      t5B:"Excel, Word và kết quả đều nằm trong bộ nhớ trình duyệt. Rút mạng ra vẫn chạy — hợp với dữ liệu nhân sự, lương, hợp đồng.",
+      t5B:"Excel, Word và kết quả đều nằm trong bộ nhớ trình duyệt, không gửi đi đâu — hợp với dữ liệu nhân sự, lương, hợp đồng.",
       t6T:"Thử một dòng trước",
       t6B:'Với danh sách dài, dùng nút "Tạo file này & tải .docx" xuất thử một file, mở ra ngó qua rồi hẵng chạy cả danh sách.',
 
@@ -902,21 +985,17 @@ footer{border-top:1px solid var(--line); background:var(--surface)}
       q5:"Xuất được bao nhiêu file một lúc?",
       a5:"<p>Không có giới hạn cứng, nhưng mọi thứ chạy bằng RAM của máy bạn: vài trăm dòng thì thoải mái, đến hàng nghìn thì khâu nén .zip sẽ lâu và ngốn bộ nhớ. Danh sách rất lớn thì nên chia làm vài đợt.</p>",
       q6:"Dữ liệu của tôi có bị gửi đi đâu không?",
-      a6:"<p>Không. Toàn bộ việc đọc Excel, điền Word và nén zip diễn ra trong trình duyệt; app không gọi mạng để gửi dữ liệu đi đâu cả. Muốn chắc chắn thì ngắt mạng rồi mở file — vẫn chạy bình thường.</p>",
+      a6:"<p>Không. Toàn bộ việc đọc Excel, điền Word và nén zip diễn ra trong trình duyệt; app không gọi mạng để gửi dữ liệu đi đâu cả, cũng không lưu lại bản sao nào.</p>",
       q7:"Chạy được trên trình duyệt nào, điện thoại có được không?",
       a7:"<p>Chrome, Edge, Firefox và Safari bản mới đều chạy. Dưới 1080px giao diện tự gộp về một cột nên dùng trên máy tính bảng hay điện thoại vẫn được, chỉ là kéo thả file thì máy tính vẫn tiện hơn.</p>",
       q8:"Có xuất thẳng ra PDF được không?",
       a8:"<p>Hiện chưa. Đầu ra là .docx để bạn còn sửa lại được. Cần PDF thì giải nén rồi dùng Word chuyển hàng loạt.</p>",
 
-      techEyebrow:"Cài đặt & kỹ thuật", techTitle:"Một file tĩnh, không build, không backend",
-      dep1T:"Dùng trên máy",
-      dep1B:'Tải <code>app.html</code> về rồi nháy đúp là xong — không cần cài gì, không cần Internet. Để trong thư mục dùng chung của phòng thì ai cũng mở được.',
-      dep2T:"Đưa lên web",
-      dep2B:'Kéo <code>app.html</code> lên GitHub Pages, Netlify, Vercel hay bất kỳ web server nào. Chỉ một file tĩnh, không có bước build, không có backend để trông coi.',
-      dep3T:"Bên dưới chạy bằng gì",
-      st1:"đọc .xlsx / .xls / .csv", st2:"điền giá trị vào file Word",
-      st3:"mở và ghi lại cấu trúc .docx", st4:"đóng gói kết quả thành .zip",
-      stNote:"Tất cả nhúng thẳng trong file HTML — kể cả phông chữ. Lúc chạy trang không gọi ra CDN nào, không có request nào rời khỏi máy bạn.",
+      techEyebrow:"Quyền riêng tư", techTitle:"Dữ liệu của bạn không rời khỏi máy",
+      dep1T:"Không có server nào cả",
+      dep1B:'Bảng tính, template và kết quả bạn nạp vào chỉ nằm trong bộ nhớ trình duyệt của chính bạn. Không tài khoản, không ai khác nhìn thấy dữ liệu.',
+      dep2T:"Không lưu, không theo dõi",
+      dep2B:'Trang không giữ bản sao dữ liệu của bạn, không cookie theo dõi, không thống kê hành vi. Đóng tab là bảng tính và kết quả rời khỏi bộ nhớ — chỉ lựa chọn ngôn ngữ và quy tắc đặt tên được nhớ cho lần sau.',
 
       endTitle:"Nạp hai file, xong việc.",
       endLead:"Không đăng ký, không cài đặt, không có gì phải cấu hình. Mở lên là dùng được ngay.",
@@ -934,11 +1013,11 @@ footer{border-top:1px solid var(--line); background:var(--surface)}
       navGuide:"Guide", navSyntax:"Syntax", navNaming:"File names", navFaq:"FAQ",
       navOpen:"Open the app",
 
-      heroKicker:"One HTML file · runs in your browser · no server",
+      heroKicker:"No more copy–pasting row by row",
       heroTitle:"One spreadsheet,<br><em>one Word file per row.</em>",
       heroLead:"SheetDocs reads your spreadsheet, fills a Word template by column name, and hands back one .docx per row — all wrapped in a single .zip file. No account, no install, nothing leaves your machine.",
       ctaOpen:"Open SheetDocs", ctaGuide:"See the 4-step guide",
-      badge1:"Your data never leaves the device", badge2:"Works offline", badge3:"Bilingual VI / EN",
+      badge1:"Your data never leaves the device", badge2:"Formatting kept intact", badge3:"Bilingual VI / EN",
       flowXlsx:"list .xlsx", flowTpl:"template .docx",
       flowTable:"<tr><th>StaffID</th><th>FullName</th></tr>"+
                 "<tr><td>001</td><td>Jane Doe</td></tr>"+
@@ -952,29 +1031,29 @@ footer{border-top:1px solid var(--line); background:var(--surface)}
 
       ucEyebrow:"What it's for",
       ucTitle:"When the same document has to be written for a whole list",
-      ucLead:"Everything you would otherwise copy–paste by hand, person by person, row by row — load once, export the whole stack.",
+      ucLead:"One template, only a few fields changing each time: load once, export the whole stack.",
       uc1:"Invitations and meeting notices", uc2:"Contracts and annexes", uc3:"Decisions and announcements",
       uc4:"Payslips and receipts", uc5:"Certificates and awards",
       uc6:"Letters to customers", uc7:"Handover records",
 
       stepsEyebrow:"How to use it",
       stepsTitle:"Four steps, about a minute",
-      stepsLead:'Want to try it without your own data? <code>sample_data.xlsx</code> and <code>sample_template.docx</code> ship in the folder — drag them straight into the app.',
+      stepsLead:'Want to try it without your own data? Download the <a href="sample_data.en.xlsx" download>sample spreadsheet</a> and <a href="sample_template.en.docx" download>sample template</a>, then drag them straight into the app.',
 
+      guideShotSrc:"assets/guide-en.webp",
+      guideShotAlt:"The SheetDocs screen: box 1 takes the spreadsheet, box 2 the Word template, box 3 previews a row, box 4 exports the .zip",
+      qs1:"Drop the file on box 1 — the first row must hold the column headers.",
+      qs2:'Drop the <code>.docx</code> on box 2 — write each fill-in spot as <code>{ColumnName}</code>.',
+      qs3:"Step through the rows and adjust the <b>file naming rule</b> if needed.",
+      qs4:"Hit <b>Generate all &amp; download .zip</b>. Done.",
       g1Title:"Load the spreadsheet",
-      g1Desc:'Drop the file onto box 1, or click the box to pick one. It takes <code>.xlsx</code>, <code>.xls</code> and <code>.csv</code>.',
-      g1b1:"<b>The first row must hold the column headers.</b> Column names are the variable names you'll use in Word.",
       g1b2:"For multi-sheet files a <b>sheet selector</b> appears — switch sheets and everything recalculates instantly.",
       g1b3:"The app reports <b>rows · columns</b>, and warns you about columns with no header or names containing spaces.",
       g1b4:"Open <b>Columns found</b> to see every column name — blue means used in the template, grey means unused.",
-      g1AsideT:"How values are read",
-      g1AsideB:"Exactly as Excel displays them. If you want dates as 14/08/2026 or amounts with thousand separators, format that column in Excel and SheetDocs writes what you see.",
 
       g2Title:"Load the Word template",
-      g2Desc:'An ordinary <code>.docx</code>: write <code>{ColumnName}</code> wherever a value goes. Fonts, tables, headers and footers of the template are kept untouched.',
       g2b1:"Once loaded, the <b>x/y matched</b> meter tells you how many placeholders found a matching column.",
       g2b2:"A <b>blue</b> chip means it matches a column. A <b>red</b> chip means no matching column — that spot is left empty on export.",
-      g2b3:"The step number turns into a <b>✓</b> when done, or a red <b>!</b> while placeholders are still unmatched.",
       g2b4:"Placeholders inside tables, headers, footers and text boxes are all picked up.",
       g2AsideT:"Three common slips",
       g2Aside1:"Wrong case: {fullname} ≠ {FullName}",
@@ -982,22 +1061,13 @@ footer{border-top:1px solid var(--line); background:var(--surface)}
       g2Aside3:"An old .doc file — Save As .docx first",
 
       g3Title:"Preview and name the files",
-      g3Desc:"The right-hand panel shows the filled text for the selected row, with every substitution highlighted so you can check it.",
       g3b1:'Use <b>‹ ›</b> or the <span class="kbd">←</span> <span class="kbd">→</span> keys to step through rows before exporting in bulk.',
       g3b2:"The <b>File naming rule</b> field sits right below; the app suggests one from your ID-like and name-like columns.",
       g3b3:"Under it you see <b>the file name for the current row</b> — edit the rule and it updates immediately, no need to export to find out.",
-      g3b4:"The preview sticks to the screen: edit on the left, the result on the right changes at once, no scrolling.",
-      g3AsideT:"Edit a file, then reload",
-      g3AsideB:"Each box has a <b>Reload</b> button. Edit the spreadsheet or Word file in Office, save, hit Reload and the new version is read — selected sheet and current row are preserved.",
 
       g4Title:"Export the .zip",
-      g4Desc:"Hit <b>Generate … &amp; download .zip</b> — the app walks the rows, builds each .docx, zips them and the browser downloads the result.",
-      g4b1:'Shortcut: <span class="kbd">⌘/Ctrl</span> + <span class="kbd">Enter</span> exports everything.',
       g4b2:"<b>Generate this file & download .docx</b> exports only the file you are previewing — handy for a sanity check before running the whole list.",
       g4b3:"When it finishes you're told <b>how many of how many</b> files were written, plus the failing row numbers if any.",
-      g4b4:"For a few hundred rows the zipping step takes a moment — there's a progress bar, just let it run.",
-      g4AsideT:"What about PDF?",
-      g4AsideB:"SheetDocs writes .docx. For PDF, unzip the result, select the files and use Word (Print → Microsoft Print to PDF) or Office's batch conversion.",
 
       synEyebrow:"Template syntax",
       synTitle:"Excel column names inside curly braces",
@@ -1049,7 +1119,7 @@ footer{border-top:1px solid var(--line); background:var(--surface)}
       t4T:"Bilingual, switchable mid-task",
       t4B:"The VI / EN switch translates the whole page, error messages included. Switching keeps your state: loaded files, sheet and current row stay put.",
       t5T:"Nothing is uploaded",
-      t5B:"Spreadsheet, template and results all live in browser memory. Pull the network cable and it still works — fine for HR, payroll and contract data.",
+      t5B:"Spreadsheet, template and results all live in browser memory and are never sent anywhere — fine for HR, payroll and contract data.",
       t6T:"Try one row first",
       t6B:'On long lists, use "Generate this file & download .docx" to export a single file, open it, and only then run the whole list.',
 
@@ -1065,21 +1135,17 @@ footer{border-top:1px solid var(--line); background:var(--surface)}
       q5:"How many files can it export at once?",
       a5:"<p>There's no hard limit, but everything runs on your machine's memory: a few hundred rows is comfortable, thousands make the zipping slow and memory-hungry. For very large lists, split the run into batches.</p>",
       q6:"Is my data sent anywhere?",
-      a6:"<p>No. Reading the spreadsheet, filling the Word file and zipping all happen in the browser; the app makes no network call to send your data anywhere. If you want proof, go offline and open the file — it still works.</p>",
+      a6:"<p>No. Reading the spreadsheet, filling the Word file and zipping all happen in the browser; the app makes no network call to send your data anywhere, and keeps no copy of it.</p>",
       q7:"Which browsers work, and can I use a phone?",
       a7:"<p>Recent Chrome, Edge, Firefox and Safari all work. Below 1080px the layout collapses to a single column, so tablets and phones are usable — dragging files in is just easier on a desktop.</p>",
       q8:"Can it export PDF directly?",
       a8:"<p>Not yet. The output is .docx so you can still edit it. For PDF, unzip and batch-convert in Word.</p>",
 
-      techEyebrow:"Setup & internals", techTitle:"One static file, no build, no backend",
-      dep1T:"Use it locally",
-      dep1B:'Download <code>app.html</code> and double-click it — nothing to install, no Internet needed. Drop it on a shared drive and the whole team can open it.',
-      dep2T:"Put it on the web",
-      dep2B:'Push <code>app.html</code> to GitHub Pages, Netlify, Vercel or any web server. One static file, no build step, no backend to babysit.',
-      dep3T:"What's under the hood",
-      st1:"reads .xlsx / .xls / .csv", st2:"fills values into the Word file",
-      st3:"opens and rewrites the .docx structure", st4:"packs the results into one .zip file",
-      stNote:"All of it inlined into the HTML file — the typeface included. At runtime the page contacts no CDN; not a single request leaves your machine.",
+      techEyebrow:"Privacy", techTitle:"Your data never leaves your machine",
+      dep1T:"No server, period",
+      dep1B:'The spreadsheet, template, and results you load stay in your own browser’s memory. No account, nobody else ever sees your data.',
+      dep2T:"Nothing stored, nothing tracked",
+      dep2B:'The page keeps no copy of your data, sets no tracking cookie, collects no analytics. Close the tab and your spreadsheet and results leave memory — only your language choice and naming rule are remembered for next time.',
 
       endTitle:"Load two files. Done.",
       endLead:"No sign-up, no install, nothing to configure. Open it and it works.",
@@ -1144,6 +1210,29 @@ footer{border-top:1px solid var(--line); background:var(--surface)}
     var b = e.target.closest("button[data-lang]");
     if(b) setLang(b.getAttribute("data-lang"));
   });
+
+  // hiệu ứng cuộn: chỉ bật khi trình duyệt hỗ trợ, mặc định mọi thứ đã hiển thị sẵn
+  if("IntersectionObserver" in window){
+    document.documentElement.classList.add("js-anim");
+    var io = new IntersectionObserver(function(entries){
+      for(var i=0; i<entries.length; i++){
+        if(entries[i].isIntersecting){
+          entries[i].target.classList.add("in");
+          io.unobserve(entries[i].target);
+        }
+      }
+    }, {threshold:.12, rootMargin:"0px 0px -8% 0px"});
+    var reveals = document.querySelectorAll(".reveal, .reveal-fade");
+    for(var i=0; i<reveals.length; i++) io.observe(reveals[i]);
+  }
+
+  // đổ bóng thanh header khi trang được cuộn xuống
+  var appbar = document.querySelector(".appbar");
+  function onScroll(){
+    appbar.classList.toggle("scrolled", window.scrollY > 4);
+  }
+  document.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
 })();
 </script>
 </body>
