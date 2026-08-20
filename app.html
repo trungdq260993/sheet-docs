@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SheetDocs · Excel → Word</title>
+<meta name="description" content="Nạp danh sách Excel và template Word, xem trước từng dòng rồi xuất mỗi dòng một file .docx trong một file .zip.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SheetDocs">
+<meta property="og:title" content="SheetDocs · Excel → Word">
+<meta property="og:description" content="Nạp danh sách Excel và template Word, xem trước từng dòng rồi xuất mỗi dòng một file .docx trong một file .zip.">
+<meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDQwIDQwIiBmaWxsPSJub25lIj4gPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAgMjApIHNjYWxlKDEuMSkgdHJhbnNsYXRlKC0yMCAtMjApIj4gPHJlY3QgeD0iMi41IiB5PSI2IiB3aWR0aD0iMTQiIGhlaWdodD0iMjgiIHJ4PSIyLjUiIGZpbGw9IiNFQ0VERkQiIHN0cm9rZT0iIzI0MzZDNiIgc3Ryb2tlLXdpZHRoPSIyLjYiLz4gPGxpbmUgeDE9IjMuOCIgeTE9IjEzIiB4Mj0iMTUuMiIgeTI9IjEzIiBzdHJva2U9IiMyNDM2QzYiIHN0cm9rZS13aWR0aD0iMi4yIi8+IDxsaW5lIHgxPSI5LjUiIHkxPSI3LjMiIHgyPSI5LjUiIHkyPSIzMi43IiBzdHJva2U9IiMyNDM2QzYiIHN0cm9rZS13aWR0aD0iMiIvPiA8cGF0aCBkPSJNMTguNCAyMGg1LjZtMCAwLTIuNC0yLjZNMjQgMjBsLTIuNCAyLjYiIHN0cm9rZT0iI0U4NDMxRiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4gPHJlY3QgeD0iMjUuNSIgeT0iNiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjI4IiByeD0iMi41IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNFODQzMUYiIHN0cm9rZS13aWR0aD0iMi42Ii8+IDxsaW5lIHgxPSIyOC42IiB5MT0iMTQiIHgyPSIzNC40IiB5Mj0iMTQiIHN0cm9rZT0iI0U4NDMxRiIgc3Ryb2tlLXdpZHRoPSIyLjIiLz4gPGxpbmUgeDE9IjI4LjYiIHkxPSIyMCIgeDI9IjM0LjQiIHkyPSIyMCIgc3Ryb2tlPSIjRjBBNjkxIiBzdHJva2Utd2lkdGg9IjIuMiIvPiA8L2c+IDwvc3ZnPg==">
 <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFQklEQVR4nOybe0wcRRzHv7N3x/Eux0tae5xQFNtUrWB5Ka3eGYMabdL/MDYxxEeKoSVNqkkNaaxG/kIbldSqaTWxsf8ommhSE1Ooxr4OUtRWbQABawUqFHocx8Hd7XQWwmPvbuGee5DdT7J3O7/5ze7+vrszOzs7y0HhcFA4qgBQOIoXQDu3Yio6t1Gn4esoyEOEYCvChIK2A6SDetD8d0fF74gAg+bcevZnZksRCLkzmLKUwklAf6OEtGtcnsPZP/3bJdgJyyIFJefrKfh3CEg8Ig2lUxR4o8da8S7bHUUIDFpy81nBk+z4wj4xs4dEJ9mxvLb2dP+HpGDruWZ2XLWINhSHuq0VBxEkY4/kGpx68hdbzUbEoe9zsgQvQOiBvJILDyBInHocR1SCFyB7tP7MhRuSkJSo8bG7XBTjdvd8OjlZizgd8fGbcHpwtWvCe2daDXXvZSs1CJBR81rTFMgObztJTYP2rkIEA3XY4e6+4mMXCZBu0OHzD+5DVobO70YuXbZh9/4/59OH3y5EWXGaX9+boy68sOcybgxPLxgJKUMQTBGtj39yzX4kPfcqQoEfGcLwS1WgttF5m+g2aKlMlww+WAQxLdsyvM0b84vb1yBQKFfqbUp8dhdChcu4A/HbnxbbFicMaZEJfo7MdN/t8R6XAYFCkCpK6/QgyakIB026uDlRe4JQOKoAUDii26Bt3I2OTpukc1evQ5zucUCnkdZw7JYLKx2RAFe7HTjZMijpzB5wWMO80PFpPn4NS7Flc3gtthxosYpxtHwGar+1rJ++8knWc7zHb97qFuDrY/AM/LOsn8aYH5gAmawX+MwTWVLbwcjoNM5aFxQvLVqD7Mw4SX+XO6SnX1kRCZCXm4CaaulxBuFZYLEA1TtzJJ8FBE58NYBTp7GiWdVVIOXlA6CT9mX9dPdukcxbEQL8/3Bmijs+YRfhcT2n9dq3gZbTV1YhXGLeEbI9ui7THZ94noBrBsd9M2AxHoKMxFyACU53lPUtNs2lmRANQxbjPsjECqgCdBsgHlWi4JoGzSYbZCDmVwAhRKLO04/Z8G0eooysV8DdpBdNaY1vGcwm45yNDVGnMBF8nQUjpY8hysgmwDoyhKNJBxFHXM+Lc4h0Ib/KLGA/9SV4+/I1JaH0ceiMG/zmySZAkeaKEDwiCXVNs2UqAEePZJY6HgCZuOTZhGmqi+hVQHRxbNEH4KiRzJJNgOs0B69MvImmhMYvDNy4cSFnphEs8luItZBLtQPJVdUIF1nvAl3srvbU2CcNfZ3lfXO2QYvpUwhve70RggdaMfs2OGrEvA1gce6QyHiRnf1eRJnYN4IEbT42nt/HHoqOQQZiLkCSx72bjTX+MZuiPLvw61jw70EmYi5Aatt/w1qno4xQvlbrIpuFSQuQkRUxHpD1y/A4+zuCGKC+GYLCUQWAwlEFgMJRBYDCUQWAwlEFWJyYnPQgkoyM+hv+ih9DgLAREfHsBzYASseXnxCxFJ6bN0RpkQA/tI7MzBOKBMJU2R/PjIhsLKD+vs4HAxaA4+mv3jbHdycQKsJUWeeZ70U2UlByVjSLIcOgg2l9gt8NhDdZeuajhZYea8VOBMiQZf39FBofESI5WdpHgGjBgqcenpT3dZRfCKbcgNnUxoZFtyNKcCz6jyAHhDYGG7yA1oVqVncCrjbBQHg0cz0Xy2t5inp2gpyIBpS9DgB5vediRQNCIOvn/gEmXjE7PisihPD9EPutz27tr5uvwNH4aIpQWHmeHInYR1OW3L1swxZE9qMpZaN2hKBwVAGgcG4DAAD//5XDY+gAAAAGSURBVAMA+P3K3hjSdbIAAAAASUVORK5CYII=">
 <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
@@ -30,7 +36,10 @@ unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+0
 /* ======================= tokens ======================= */
 :root{
   --paper:#EDEEE6; --surface:#FAFAF7; --card:#FFFFFF; --sunken:#F3F4EC;
-  --ink:#15171C; --muted:#666B62; --faint:#949A8D;
+  /* --faint dùng cho chữ nhỏ nhất (nhãn field, legend, chú thích) nên phải đạt tương phản
+     AA 4.5:1 trên cả 4 nền paper/surface/card/sunken — #949A8D cũ chỉ được 2.5:1.
+     --faint-ink giữ tông nhạt cũ cho icon và dấu chấm trang trí, những thứ không mang chữ. */
+  --ink:#15171C; --muted:#666B62; --faint:#666D5C; --faint-ink:#949A8D;
   --indigo:#2436C6; --indigo-700:#1B29A2; --indigo-wash:#ECEDFD; --indigo-line:#C7CBF6;
   --verm:#E8431F; --verm-700:#C4330F; --verm-ink:#A32C0C; --verm-wash:#FDE8E1; --verm-line:#F4BDAC;
   --ok:#177C43; --ok-wash:#E7F3EC; --ok-line:#B2DBC3;
@@ -78,15 +87,6 @@ a{color:var(--indigo); text-underline-offset:2px}
 .wordmark b{font-family:var(--dis); font-weight:700; font-size:18px; letter-spacing:-.025em; line-height:1; flex:none}
 .wordmark span{font-size:12.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .topright{margin-left:auto; display:flex; align-items:center; gap:8px}
-.pill{
-  display:inline-flex; align-items:center; gap:6px; white-space:nowrap;
-  font-size:12px; font-weight:500; color:var(--muted);
-  border:1px solid var(--line); background:var(--card);
-  padding:5px 11px; border-radius:999px;
-}
-.pill svg{width:13px; height:13px; color:var(--ok)}
-.pill.tip{color:var(--indigo); background:var(--indigo-wash); border-color:var(--indigo-line)}
-.pill.tip .mono{font-size:11.5px; font-weight:600}
 .langsw{display:inline-flex; flex:none; border:1px solid var(--line); background:var(--card); border-radius:999px; padding:2px}
 .langsw button{
   font:600 11.5px var(--ui); letter-spacing:.04em; color:var(--faint);
@@ -138,7 +138,7 @@ a{color:var(--indigo); text-underline-offset:2px}
 }
 .drop:hover{border-color:var(--indigo-line); background:#FCFCFF; box-shadow:var(--sh-1)}
 .drop.drag{border-color:var(--indigo); background:var(--indigo-wash); box-shadow:0 0 0 4px var(--indigo-wash)}
-.drop .di{width:26px; height:26px; color:var(--faint); transition:color .16s, transform .16s}
+.drop .di{width:26px; height:26px; color:var(--faint-ink); transition:color .16s, transform .16s}
 .drop:hover .di,.drop.drag .di{color:var(--indigo)}
 .drop.drag .di{transform:translateY(-2px)}
 .drop b{font-weight:600; font-size:14px}
@@ -222,7 +222,7 @@ details.disc > summary:hover{color:var(--muted)}
 .chip.match{background:var(--indigo-wash); border-color:var(--indigo-line); color:var(--indigo-700)}
 .chip.miss{background:var(--verm-wash); border-color:var(--verm-line); color:var(--verm-ink)}
 .chip.unused{color:var(--faint); border-style:dashed; background:transparent}
-.chip .dot{display:inline-block; width:5px; height:5px; border-radius:50%; margin-right:6px; transform:translateY(-1.5px); background:var(--faint)}
+.chip .dot{display:inline-block; width:5px; height:5px; border-radius:50%; margin-right:6px; transform:translateY(-1.5px); background:var(--faint-ink)}
 .chip.match .dot{background:var(--indigo)}
 .chip.miss .dot{background:var(--verm)}
 .legend{display:flex; gap:14px; flex-wrap:wrap; font-size:11.5px; color:var(--faint); margin-top:10px}
@@ -245,7 +245,16 @@ details.disc > summary:hover{color:var(--muted)}
 }
 .rowsel button:hover:not(:disabled){border-color:var(--indigo-line); color:var(--indigo); background:var(--indigo-wash)}
 .rowsel button:disabled{opacity:.35; cursor:default}
-.rowsel .cnt{font:500 12.5px var(--mono); color:var(--muted); min-width:88px; text-align:center}
+.rowsel .cnt{font:500 12.5px var(--mono); color:var(--muted); display:inline-flex; align-items:center; gap:3px}
+/* ô nhập số dòng: nhảy thẳng tới dòng bất kỳ thay vì bấm ‹ › hàng trăm lần */
+.rowinput{
+  width:52px; text-align:center; font:500 12.5px var(--mono); color:var(--ink);
+  padding:5px 4px; border:1px solid var(--line); border-radius:var(--r-xs); background:var(--card);
+  appearance:textfield; -moz-appearance:textfield; transition:border-color .15s, box-shadow .15s;
+}
+.rowinput::-webkit-outer-spin-button,.rowinput::-webkit-inner-spin-button{appearance:none; margin:0}
+.rowinput:hover{border-color:var(--line-strong)}
+.rowinput:focus{outline:none; border-color:var(--indigo); box-shadow:0 0 0 3px var(--indigo-wash)}
 .kbdhint{font-size:11px; color:var(--faint); display:flex; align-items:center; gap:5px; margin-left:10px}
 .kbd{font:600 10.5px var(--mono); border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:1px 4px; background:var(--card); color:var(--muted)}
 
@@ -263,6 +272,8 @@ details.disc > summary:hover{color:var(--muted)}
 }
 .paper p{margin:0 0 .6em}
 .paper p:empty{height:.75em}
+/* nói rõ preview là text thuần, để không ai tưởng file thật cũng mất bảng/định dạng */
+.prevnote{max-width:684px; margin:11px auto 0; font-size:11.5px; line-height:1.5; color:var(--muted); text-align:center}
 .paper mark{background:var(--indigo-wash); color:var(--indigo-700); border-radius:3px; padding:0 3px; font-weight:500; box-shadow:0 0 0 1px var(--indigo-line) inset}
 .paper .ph-empty{color:var(--faint); font-style:italic}
 
@@ -283,6 +294,8 @@ details.disc > summary:hover{color:var(--muted)}
 .btn-ghost{background:var(--card); color:var(--indigo); border-color:var(--indigo-line)}
 .btn-ghost:hover:not(:disabled){background:var(--indigo-wash)}
 .btn-ghost:disabled{opacity:.45; cursor:default}
+.btn-cancel{background:var(--card); color:var(--verm-ink); border-color:var(--verm-line)}
+.btn-cancel:hover:not(:disabled){background:var(--verm-wash)}
 .genmeta{font-size:12px; color:var(--muted); margin-left:auto; text-align:right; max-width:46ch}
 .progress{height:4px; background:var(--line-soft); display:none; flex:none}
 .progress.on{display:block}
@@ -338,9 +351,6 @@ details.disc > summary:hover{color:var(--muted)}
 .foot a svg{width:11px; height:11px; flex:none}
 
 /* ======================= responsive ======================= */
-@media (max-width:1180px){
-  .pill.tip{display:none}
-}
 @media (max-width:1080px){
   .layout{grid-template-columns:1fr; gap:14px; max-width:780px; margin:0 auto}
   .col-preview{position:static}
@@ -351,10 +361,11 @@ details.disc > summary:hover{color:var(--muted)}
 @media (max-width:640px){
   .appbar-in{padding:0 14px}
   .wordmark span{display:none}
-  .topright .pill{display:none}   /* giữ lại công tắc ngôn ngữ */
   .chips{max-height:none}
   .foot{padding:0 14px}
-  .foot span:nth-child(n+3){display:none}   /* máy nhỏ: giữ lại link + một dòng chữ */
+  /* máy nhỏ chỉ đủ chỗ cho link + một dòng chữ: bỏ "chạy trong trình duyệt",
+     giữ câu về quyền riêng tư vì đó là điều người dùng cần thấy */
+  .foot span:nth-child(2){display:none}
   .wrap{padding:14px 14px 28px}
   .card-head{padding:13px 13px 0}
   .card-body{padding:11px 13px 13px}
@@ -392,11 +403,6 @@ details.disc > summary:hover{color:var(--muted)}
       </div>
     </div>
     <div class="topright">
-      <span class="pill tip" data-th="pillTip">Đặt <span class="mono">{TênCột}</span> vào file Word</span>
-      <span class="pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-        <span data-t="pillPrivacy">Dữ liệu không rời khỏi máy bạn</span>
-      </span>
       <div class="langsw" role="group" aria-label="Ngôn ngữ / Language">
         <button type="button" data-lang="vi" aria-pressed="true">VI</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -471,7 +477,7 @@ details.disc > summary:hover{color:var(--muted)}
                 <b data-t="mapTitle">Placeholder khớp với cột Excel</b>
                 <span class="score" id="mapScore"></span>
               </div>
-              <div class="meter" id="mapMeter"><i></i></div>
+              <div class="meter" id="mapMeter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-ta="aria-label:mapTitle"><i></i></div>
             </div>
             <div class="chips" id="phChips"></div>
             <div class="legend">
@@ -493,7 +499,10 @@ details.disc > summary:hover{color:var(--muted)}
           <span class="kbdhint"><span class="kbd">←</span><span class="kbd">→</span> <span data-t="kbdHint">đổi dòng</span></span>
           <div class="rowsel">
             <button type="button" id="prevRow" data-ta="aria-label:prevRow;title:prevRowTitle">‹</button>
-            <span class="cnt" id="rowCnt" aria-live="polite">Dòng 1/1</span>
+            <span class="cnt">
+              <input type="number" id="rowJump" class="rowinput" min="1" step="1" value="1" aria-label="Dòng" data-ta="aria-label:rowJumpAria">
+              <span id="rowTotal">/ 1</span>
+            </span>
             <button type="button" id="nextRow" data-ta="aria-label:nextRow;title:nextRowTitle">›</button>
           </div>
         </div>
@@ -511,6 +520,7 @@ details.disc > summary:hover{color:var(--muted)}
         <div id="ready" class="hidden">
           <div class="paperwrap">
             <div class="paper" id="paper"></div>
+            <p class="prevnote" data-t="previewNote">Bản xem trước chỉ hiện phần chữ. Bảng, in đậm, header/footer trong file .docx tải về vẫn giữ nguyên như template.</p>
           </div>
           <div id="renderErr" aria-live="polite"></div>
           <div class="namebar">
@@ -520,13 +530,14 @@ details.disc > summary:hover{color:var(--muted)}
               <div class="fnprev" id="fnPrev"></div>
             </div>
           </div>
-          <div class="progress" id="progress"><i id="progressBar"></i></div>
+          <div class="progress" id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progressBar"></i></div>
           <div class="gen">
             <button class="btn btn-primary" id="btnGen" data-ta="title:btnGenTitle">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>
               <span id="genLabel">Tạo tất cả &amp; tải .zip</span>
             </button>
             <button class="btn btn-ghost" id="btnOne" data-t="btnOne" data-ta="title:btnOneTitle">Tạo file này &amp; tải .docx</button>
+            <button class="btn btn-cancel hidden" id="btnCancel" data-t="cancel" data-ta="title:cancelTitle">Huỷ</button>
             <div class="genmeta" id="genMeta" aria-live="polite"></div>
           </div>
         </div>
@@ -542,8 +553,7 @@ details.disc > summary:hover{color:var(--muted)}
     <span data-t="footGuide">Giới thiệu &amp; hướng dẫn</span>
   </a></span>
   <span data-t="foot1">Chạy hoàn toàn trong trình duyệt</span>
-  <span data-t="foot2">Dùng được offline</span>
-  <span data-th="foot3">Sửa file xong bấm <b>Tải lại</b> là đọc bản mới</span>
+  <span data-t="foot3">Dữ liệu không rời khỏi máy bạn</span>
 </footer>
 
 <!-- ==== thư viện nhúng ==== -->
@@ -585,7 +595,8 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
     rows:[], columns:[],
     tplBytes:null,
     placeholders:[],
-    pattern:"", previewIndex:0
+    pattern:"", previewIndex:0,
+    generating:false, cancelGen:false
   };
 
   var $ = function(id){ return document.getElementById(id); };
@@ -596,8 +607,6 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
     vi: {
       title:"SheetDocs · Excel → Word",
       tagline:"Excel → Word · mỗi dòng một file",
-      pillTip:'Đặt <span class="mono">{TênCột}</span> vào file Word',
-      pillPrivacy:"Dữ liệu không rời khỏi máy bạn",
       langLabel:"Ngôn ngữ / Language",
 
       s1Title:"Danh sách Excel",
@@ -623,6 +632,8 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       kbdHint:"đổi dòng",
       prevRow:"Dòng trước", prevRowTitle:"Dòng trước (←)",
       nextRow:"Dòng sau",  nextRowTitle:"Dòng sau (→)",
+      rowJumpAria:"Nhập số dòng muốn xem",
+      previewNote:"Bản xem trước chỉ hiện phần chữ. Bảng, in đậm, header/footer trong file .docx tải về vẫn giữ nguyên như template.",
       emptyTitle:"Chưa có gì để xem trước",
       emptyDesc:"Nạp hai file ở bên cạnh, bản xem trước sẽ hiện ngay tại đây.",
       ckXlsx:"Danh sách Excel",
@@ -636,8 +647,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       footGuide:"Giới thiệu & hướng dẫn",
       footGuideTitle:"Mở trang giới thiệu và hướng dẫn sử dụng",
       foot1:"Chạy hoàn toàn trong trình duyệt",
-      foot2:"Dùng được offline",
-      foot3:"Sửa file xong bấm <b>Tải lại</b> là đọc bản mới",
+      foot3:"Dữ liệu không rời khỏi máy bạn",
 
       pickXlsx:"Bảng tính Excel", pickDocx:"Tài liệu Word",
       reload:"Tải lại", reloadTitle:"Đọc lại file từ ổ đĩa (sau khi bạn sửa và lưu)",
@@ -650,12 +660,13 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       spacedCols:function(n){ return ' · <span style="color:var(--verm-ink)">'+n+' cột có dấu cách trong tên</span>'; },
       warnNoData:"Sheet này không có dữ liệu.",
       warnNoHeader:function(n){ return "Có cột không có tiêu đề ("+n+") — kiểm tra lại dòng tiêu đề."; },
+      skippedBlank:function(n){ return "Đã bỏ qua <b>"+n+"</b> dòng trống."; },
+      wrongType:function(nm){ return "<b>"+esc(nm)+"</b> không phải file Excel (.xlsx, .xls, .csv) hay Word (.docx) nên chưa dùng được."; },
       matchedN:function(hit,total){ return hit+"/"+total+" khớp"; },
       noPh:"0 placeholder",
       phEmpty:'Chưa tìm thấy placeholder nào. Kiểm tra định dạng <span class="mono">{TênCột}</span> trong file Word.',
       missingMsg:function(n,list){ return "<b>"+n+"</b> placeholder không có cột tương ứng trong Excel: "+list+". Những chỗ này sẽ để trống."; },
       unusedMsg:function(n,list){ return "<b>"+n+"</b> cột Excel không được dùng trong template: "+list+"."; },
-      rowOf:function(i,n){ return "Dòng "+i+"/"+n; },
       fnPrev:function(nm){ return 'Tên file dòng này: <span class="mono">'+nm+'</span>'; },
 
       errXlsx:function(m){ return "Không đọc được file Excel: "+m; },
@@ -671,6 +682,12 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       genN:function(n){ return "Tạo "+n+" file & tải .zip"; },
       generating:function(i,n){ return "Đang tạo "+i+"/"+n+"…"; },
       zipping:"Đang nén .zip…",
+      zippingPct:function(p){ return "Đang nén .zip… "+p+"%"; },
+      cancel:"Huỷ",
+      cancelTitle:"Dừng việc tạo file đang chạy",
+      cancelled:function(i,n){ return "Đã huỷ ở dòng "+i+"/"+n+" — chưa có file nào được tải về."; },
+      leaveWarn:"Đang tạo file, rời khỏi trang bây giờ sẽ mất kết quả.",
+      zipFailed:function(n){ return "Không nén được "+n+" file — danh sách này có thể quá lớn cho bộ nhớ máy. Hãy chia thành vài đợt nhỏ hơn rồi xuất lại."; },
       exported:function(ok,n){ return "Đã xuất "+ok+"/"+n+" file."; },
       failedRows:function(list,more){ return " Lỗi ở dòng: "+list+(more?"…":""); },
       manyFiles:function(n){ return n+" file là khá nhiều — quá trình nén có thể mất một lúc."; },
@@ -682,8 +699,6 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
     en: {
       title:"SheetDocs · Excel → Word",
       tagline:"Excel → Word · one file per row",
-      pillTip:'Put <span class="mono">{ColumnName}</span> in your Word file',
-      pillPrivacy:"Your data never leaves this device",
       langLabel:"Ngôn ngữ / Language",
 
       s1Title:"Your data list",
@@ -709,6 +724,8 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       kbdHint:"switch row",
       prevRow:"Previous row", prevRowTitle:"Previous row (←)",
       nextRow:"Next row",     nextRowTitle:"Next row (→)",
+      rowJumpAria:"Type the row number to preview",
+      previewNote:"The preview shows text only. Tables, bold, headers and footers stay exactly as in your template in the downloaded .docx.",
       emptyTitle:"Nothing to preview yet",
       emptyDesc:"Load both files on the left and the preview shows up right here.",
       ckXlsx:"Data list",
@@ -722,8 +739,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       footGuide:"About & guide",
       footGuideTitle:"Open the landing page and usage guide",
       foot1:"Runs entirely in your browser",
-      foot2:"Works offline",
-      foot3:"Edited a file? Hit <b>Reload</b> to pull the new version",
+      foot3:"Your data never leaves this device",
 
       pickXlsx:"Spreadsheet", pickDocx:"Word document",
       reload:"Reload", reloadTitle:"Re-read the file from disk (after you edit and save it)",
@@ -736,12 +752,13 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       spacedCols:function(n){ return ' · <span style="color:var(--verm-ink)">'+n+' column '+(n>1?'names':'name')+' contain spaces</span>'; },
       warnNoData:"This sheet has no data.",
       warnNoHeader:function(n){ return n+" column"+(n>1?"s have":" has")+" no header — check the header row."; },
+      skippedBlank:function(n){ return "Skipped <b>"+n+"</b> blank row"+(n>1?"s":"")+"."; },
+      wrongType:function(nm){ return "<b>"+esc(nm)+"</b> is not a spreadsheet (.xlsx, .xls, .csv) or a Word file (.docx), so it wasn't loaded."; },
       matchedN:function(hit,total){ return hit+"/"+total+" matched"; },
       noPh:"no placeholders",
       phEmpty:'No placeholders found. Check the <span class="mono">{ColumnName}</span> format inside your Word file.',
       missingMsg:function(n,list){ return "<b>"+n+"</b> placeholder"+(n>1?"s have":" has")+" no matching column: "+list+". Those spots will be left empty."; },
       unusedMsg:function(n,list){ return "<b>"+n+"</b> column"+(n>1?"s are":" is")+" not used by the template: "+list+"."; },
-      rowOf:function(i,n){ return "Row "+i+"/"+n; },
       fnPrev:function(nm){ return 'File name for this row: <span class="mono">'+nm+'</span>'; },
 
       errXlsx:function(m){ return "Couldn't read the spreadsheet: "+m; },
@@ -757,6 +774,12 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       genN:function(n){ return "Generate "+n+" file"+(n>1?"s":"")+" & download .zip"; },
       generating:function(i,n){ return "Generating "+i+"/"+n+"…"; },
       zipping:"Zipping…",
+      zippingPct:function(p){ return "Zipping… "+p+"%"; },
+      cancel:"Cancel",
+      cancelTitle:"Stop the export that is running",
+      cancelled:function(i,n){ return "Cancelled at row "+i+"/"+n+" — nothing was downloaded."; },
+      leaveWarn:"An export is running; leaving now loses the result.",
+      zipFailed:function(n){ return "Couldn't zip "+n+" files — this list may be too large for the available memory. Split it into smaller batches and export again."; },
       exported:function(ok,n){ return "Exported "+ok+"/"+n+" file"+(n>1?"s":"")+"."; },
       failedRows:function(list,more){ return " Failed rows: "+list+(more?"…":""); },
       manyFiles:function(n){ return n+" files is a lot — zipping may take a while."; },
@@ -768,8 +791,15 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   };
 
   var LS_KEY = "sheetdocs.lang";
+  var LS_PATTERN = "sheetdocs.pattern";
   function savedLang(){
     try{ return localStorage.getItem(LS_KEY); }catch(e){ return null; }   // file:// ở Safari có thể chặn localStorage
+  }
+  function savedPattern(){
+    try{ return localStorage.getItem(LS_PATTERN) || ""; }catch(e){ return ""; }
+  }
+  function rememberPattern(p){
+    try{ localStorage.setItem(LS_PATTERN, p); }catch(e){}
   }
   var lang = savedLang() || (/^vi/i.test(navigator.language || "") ? "vi" : "en");
   if(!DICT[lang]) lang = "vi";
@@ -837,7 +867,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   }
 
   /* ---------- dropzone wiring ---------- */
-  function wireDrop(zoneId, inputId, kind, onFile){
+  function wireDrop(zoneId, inputId, kind){
     var zone = $(zoneId), input = $(inputId);
 
     function pick(){
@@ -845,7 +875,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
         window.showOpenFilePicker({ types:[pickType(kind)], multiple:false })
           .then(function(hs){
             var h = hs[0];
-            return h.getFile().then(function(f){ onFile(f, h, false); });
+            return h.getFile().then(function(f){ routeFiles([f], [h], kind); });
           })
           .catch(function(err){
             if(err && err.name==="AbortError") return;   // người dùng bấm huỷ
@@ -855,20 +885,66 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
     }
     pickers[kind] = pick;
 
-    zone.addEventListener("click", pick);
-    zone.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pick(); } });
-    input.addEventListener("change", function(){ if(input.files[0]) onFile(input.files[0], null, false); });
+    // ô đã nạp file thì không mở hộp thoại nữa: bên trong đã có nút Tải lại / Đổi file,
+    // bấm vào tên file mà nhảy ra dialog chọn file là ngoài ý muốn
+    function zoneActivate(){ if(!zone.classList.contains("filled")) pick(); }
+    zone.addEventListener("click", zoneActivate);
+    zone.addEventListener("keydown", function(e){
+      if(zone.classList.contains("filled")) return;
+      if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pick(); }
+    });
+    input.addEventListener("change", function(){ if(input.files[0]) routeFiles(input.files, null, kind); });
     ["dragenter","dragover"].forEach(function(ev){ zone.addEventListener(ev,function(e){ e.preventDefault(); zone.classList.add("drag"); }); });
     ["dragleave","drop"].forEach(function(ev){ zone.addEventListener(ev,function(e){ e.preventDefault(); zone.classList.remove("drag"); }); });
     zone.addEventListener("drop", function(e){
-      var f = e.dataTransfer.files[0];
-      var it = e.dataTransfer.items && e.dataTransfer.items[0];
-      if(it && it.getAsFileSystemHandle){
-        it.getAsFileSystemHandle().then(function(h){
-          if(h && h.kind==="file") h.getFile().then(function(nf){ onFile(nf, h, false); });
-          else if(f) onFile(f, null, false);
-        }).catch(function(){ if(f) onFile(f, null, false); });
-      } else if(f) onFile(f, null, false);
+      e.stopPropagation();                 // đã xử lý ở đây thì đừng để handler toàn trang chạy lại
+      takeDrop(e.dataTransfer, kind);
+    });
+  }
+
+  /* ---------- nhận file: tự phân về đúng ô theo phần mở rộng ---------- */
+  var EXT_KIND = { xlsx:"xlsx", xlsm:"xlsx", xls:"xlsx", csv:"xlsx", docx:"docx" };
+  function kindOfFile(f){
+    var m = /\.([a-z0-9]+)$/i.exec(f.name || "");
+    return m ? EXT_KIND[m[1].toLowerCase()] || null : null;
+  }
+
+  // fallback: ô mà người dùng nhắm tới, dùng khi không đoán được loại từ phần mở rộng
+  function routeFiles(files, handles, fallbackKind){
+    var list = Array.prototype.slice.call(files || []);
+    var seen = {};
+    list.forEach(function(f, i){
+      var kind = kindOfFile(f);
+      if(!kind){
+        var box = (fallbackKind || "xlsx") + "Alerts";
+        alertBox(box, "warn", T.wrongType(f.name));
+        return;
+      }
+      if(seen[kind]) return;               // mỗi loại chỉ nhận file đầu tiên
+      seen[kind] = true;
+      var h = handles && handles[i] ? handles[i] : null;
+      (kind === "xlsx" ? readExcel : readTemplate)(f, h, false);
+    });
+  }
+
+  // lấy file từ DataTransfer, kèm FileSystemFileHandle nếu trình duyệt cho (để nút Tải lại đọc được bản mới)
+  function takeDrop(dt, fallbackKind){
+    // chụp ngay danh sách file: sau khi handler kết thúc, DataTransfer bị vô hiệu hoá,
+    // còn các đối tượng File thì vẫn dùng được bình thường
+    var files = Array.prototype.slice.call(dt.files || []);
+    var items = dt.items ? Array.prototype.slice.call(dt.items) : [];
+    var canHandle = items.length && items[0].getAsFileSystemHandle;
+    if(!canHandle){ routeFiles(files, null, fallbackKind); return; }
+    Promise.all(items.map(function(it){
+      return it.getAsFileSystemHandle().then(function(h){
+        return (h && h.kind === "file") ? h : null;
+      }).catch(function(){ return null; });
+    })).then(function(handles){
+      var withHandle = handles.filter(Boolean);
+      if(!withHandle.length){ routeFiles(files, null, fallbackKind); return; }
+      Promise.all(withHandle.map(function(h){ return h.getFile(); }))
+        .then(function(fs){ routeFiles(fs, withHandle, fallbackKind); })
+        .catch(function(){ routeFiles(files, null, fallbackKind); });
     });
   }
 
@@ -925,6 +1001,11 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   function fillZone(zoneId, kind, name, sub, reloaded){
     var zone = $(zoneId);
     zone.classList.add("filled");
+    // ô giờ chứa hai nút thật → thôi đóng vai button, tránh button lồng button với screen reader
+    zone.removeAttribute("role");
+    zone.removeAttribute("tabindex");
+    zone.removeAttribute("aria-label");
+    zone.removeAttribute("data-ta");     // để lúc đổi ngôn ngữ không gắn lại aria-label cho ô đã thôi làm button
     zone.innerHTML = '<div class="filerow">'+fileIcon()+
       '<div class="meta"><b>'+esc(name)+'</b><small'+(reloaded?' class="ok"':'')+'>'+esc(sub)+'</small></div>'+
       '<div class="acts">'+
@@ -937,9 +1018,23 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   }
 
   /* ---------- Excel ---------- */
+  // CSV xuất từ hệ thống khác thường là UTF-8 không BOM; đưa nguyên bytes cho SheetJS
+  // thì nó đoán sang bảng mã 1 byte và tiếng Việt ra "NguyÃªn VÄn An".
+  // Giải mã UTF-8 nghiêm ngặt trước, hỏng thì mới để SheetJS tự đoán như cũ.
+  function readWorkbook(file, buf){
+    var bytes = new Uint8Array(buf);
+    if(/\.csv$/i.test(file.name || "")){
+      try{
+        var text = new TextDecoder("utf-8", {fatal:true}).decode(bytes);
+        return XLSX.read(text, {type:"string"});
+      }catch(e){ /* không phải UTF-8 hợp lệ → dùng đường cũ */ }
+    }
+    return XLSX.read(bytes, {type:"array"});
+  }
+
   function readExcel(file, handle, isReload){
     return readBuf(file).then(function(buf){
-      var wb = XLSX.read(new Uint8Array(buf), {type:"array"});
+      var wb = readWorkbook(file, buf);
       refs.xlsx = { file:file, handle:handle || (isReload && refs.xlsx ? refs.xlsx.handle : null),
                     meta:{ name:file.name, size:file.size, count:wb.SheetNames.length, reloaded:!!isReload, time:nowHM() } };
       // giữ nguyên sheet và dòng đang xem khi tải lại
@@ -967,13 +1062,21 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   function loadSheet(name, keepIndex){
     S.sheet = name;
     var ws = S.workbook.Sheets[name];
-    var rows = XLSX.utils.sheet_to_json(ws, {defval:"", raw:false});
+    var raw = XLSX.utils.sheet_to_json(ws, {defval:"", raw:false});
+    // Excel gần như luôn còn dòng trống ở cuối bảng; giữ lại thì zip lẫn file .docx rỗng
+    var blank = 0;
+    var rows = raw.filter(function(r){
+      var hasValue = Object.keys(r).some(function(k){ return String(r[k]).trim() !== ""; });
+      if(!hasValue) blank++;
+      return hasValue;
+    });
     S.rows = rows;
-    S.columns = rows.length ? Object.keys(rows[0]) : [];
+    S.columns = raw.length ? Object.keys(raw[0]) : [];
     $("step1").classList.toggle("done", rows.length>0);
 
-    var warn = [];
+    var warn = [], info = [];
     if(!rows.length) warn.push(T.warnNoData);
+    if(blank) info.push(T.skippedBlank(blank));   // bỏ dòng trống là chuyện thường, không cần báo đỏ
     var emptyHdr = S.columns.filter(function(c){ return /^__EMPTY/.test(c); });
     if(emptyHdr.length) warn.push(T.warnNoHeader(emptyHdr.length));
     var spaced = S.columns.filter(function(c){ return /\s/.test(c); });
@@ -982,11 +1085,13 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       (spaced.length ? T.spacedCols(spaced.length) : "");
     renderColChips();
     S.previewIndex = Math.min(keepIndex||0, Math.max(rows.length-1,0));
-    S.pattern = S.pattern || suggestPattern();
+    S.pattern = S.pattern || reusablePattern() || suggestPattern();
     if($("pattern")) $("pattern").value = S.pattern;
     recomputeMapping();
     refreshReady();
-    if(warn.length) alertBox("xlsxAlerts","warn", warn.join(" ")); else clearBox("xlsxAlerts");
+    var boxes = (warn.length ? alertHTML("warn", warn.join(" ")) : "") +
+                (info.length ? alertHTML("info", info.join(" ")) : "");
+    $("xlsxAlerts").innerHTML = boxes;
   }
 
   function renderColChips(){
@@ -1091,27 +1196,45 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
     });
   }
 
+  // đổi dòng: cập nhật số/nút ngay cho cảm giác tức thì, còn phần render nặng thì hoãn một nhịp
+  var previewTimer = null;
   function updatePreview(){
     if(!(S.rows.length && S.tplBytes)) return;
     if(S.previewIndex >= S.rows.length) S.previewIndex = 0;
-    var row = S.rows[S.previewIndex];
-    $("rowCnt").textContent = T.rowOf(S.previewIndex+1, S.rows.length);
+    updateRowMeta();
+    if(previewTimer) clearTimeout(previewTimer);
+    previewTimer = setTimeout(renderPreview, 110);
+  }
+
+  function updateRowMeta(){
+    var jump = $("rowJump");
+    if(document.activeElement !== jump) jump.value = String(S.previewIndex+1);
+    jump.max = String(S.rows.length);
+    $("rowTotal").textContent = "/ " + S.rows.length;
     $("prevRow").disabled = S.previewIndex<=0;
     $("nextRow").disabled = S.previewIndex>=S.rows.length-1;
+  }
+
+  function renderPreview(){
+    previewTimer = null;
+    if(!(S.rows.length && S.tplBytes)) return;
+    var row = S.rows[S.previewIndex];
     clearBox("renderErr");
     try{
       var paras = docText(renderDocx(row));
-      // highlight các giá trị đã điền (>=2 ký tự)
+      // highlight giá trị đã điền (>=2 ký tự): gộp thành MỘT regex và thay một lượt.
+      // Thay tuần tự từng giá trị sẽ khớp cả vào thẻ <mark> vừa chèn — giá trị ngắn
+      // kiểu "ma" hay "rk" là đủ để làm vỡ HTML.
       var vals = S.placeholders.map(function(p){ return String(row[p]==null?"":row[p]); })
-                   .filter(function(v){ return v.trim().length>=2; })
-                   .sort(function(a,b){ return b.length-a.length; });
+                   .filter(function(v){ return v.trim().length>=2; });
+      var uniq = Array.from(new Set(vals)).sort(function(a,b){ return b.length-a.length; });
+      var re = uniq.length
+        ? new RegExp(uniq.map(function(v){ return esc(v).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); }).join("|"), "g")
+        : null;
       $("paper").innerHTML = paras.map(function(t){
         if(!t) return "<p></p>";
         var h = esc(t);
-        vals.forEach(function(v){
-          var ev = esc(v).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-          h = h.replace(new RegExp(ev,"g"), "<mark>"+esc(v)+"</mark>");
-        });
+        if(re) h = h.replace(re, function(m){ return "<mark>"+m+"</mark>"; });
         return "<p>"+h+"</p>";
       }).join("");
       updateFnPrev();
@@ -1134,11 +1257,43 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   }
 
   /* ---------- filename ---------- */
+  // Quy tắc lần trước chỉ dùng lại khi nó còn nghĩa với bảng tính hiện tại,
+  // tức là có ít nhất một token trùng tên cột — không thì gợi ý lại từ đầu.
+  function reusablePattern(){
+    var p = savedPattern();
+    if(!p) return "";
+    var cols = new Set(S.columns);
+    var tokens = p.match(/\{([^{}]+)\}/g) || [];
+    var ok = tokens.some(function(t){
+      var k = t.slice(1,-1).trim();
+      return /^(STT|NO|INDEX|ROW)$/i.test(k) ? false : cols.has(k);
+    });
+    return ok ? p : "";
+  }
+
+  // Tách tên cột thành từ: cắt theo dấu phân cách và theo chữ hoa giữa từ,
+  // nhờ vậy "MaSo" ra ["ma","so"] — khớp chuỗi con thì "MaSo" trượt mà
+  // "MaHopDong" lại bị nhận là cột họ tên vì có chữ "ho" bên trong.
+  var ID_WORDS = {ma:1, maso:1, id:1, so:1, stt:1, code:1, no:1, num:1, sohieu:1};
+  var NAME_WORDS = {ten:1, hoten:1, ho:1, name:1, fullname:1, hovaten:1};
+  function colWords(x){
+    return String(x)
+      .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+      .split(/[^A-Za-z0-9]+/)
+      .filter(Boolean)
+      .map(function(w){ return w.toLowerCase(); });
+  }
+  function hasWord(x, dict){
+    var ws = colWords(x);
+    if(ws.some(function(w){ return dict[w]; })) return true;
+    return dict[ws.join("")] ? true : false;     // "Ho va ten" → "hovaten"
+  }
+
   function suggestPattern(){
     var c = S.columns.filter(function(x){ return !/^__EMPTY/.test(x); });
     if(!c.length) return "file_{"+T.tokenNo+"}";
-    var idLike = c.find(function(x){ return /(^|[^a-z])(ma|id|so|code|stt)([^a-z]|$)/i.test(x); });
-    var nameLike = c.find(function(x){ return /(ten|name|ho)/i.test(x); });
+    var idLike = c.find(function(x){ return hasWord(x, ID_WORDS); });
+    var nameLike = c.find(function(x){ return hasWord(x, NAME_WORDS); });
     var picks = [];
     if(idLike) picks.push(idLike);
     if(nameLike && nameLike!==idLike) picks.push(nameLike);
@@ -1164,17 +1319,42 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   }
 
   /* ---------- generate all ---------- */
+  function setProgress(pct){
+    var prog = $("progress");
+    $("progressBar").style.width = pct+"%";
+    prog.setAttribute("aria-valuenow", String(pct));
+  }
+
   function generateAll(){
-    if(!(S.rows.length && S.tplBytes)) return;
-    var btn = $("btnGen"); btn.disabled=true; $("btnOne").disabled=true;
-    var prog = $("progress"), bar = $("progressBar");
+    if(!(S.rows.length && S.tplBytes) || S.generating) return;
+    var btn = $("btnGen"), one = $("btnOne"), cancel = $("btnCancel");
+    // ẩn hẳn nút xuất-một-file trong lúc chạy: nó đang vô hiệu, mà để lại thì trên
+    // điện thoại ba nút chen nhau, nhãn bị bóp thành ba dòng
+    btn.disabled=true; one.disabled=true; one.classList.add("hidden");
+    cancel.classList.remove("hidden");
+    S.generating = true; S.cancelGen = false;
+    var prog = $("progress");
     prog.classList.add("on");
+    setProgress(0);
     var out = new JSZip();
     var pattern = $("pattern").value || S.pattern;
     var used = {}, failed = [];
     var i = 0;
 
+    function done(){
+      S.generating = false;
+      prog.classList.remove("on"); setProgress(0);
+      $("genLabel").textContent = T.genN(S.rows.length);
+      btn.disabled=false; one.disabled=false; one.classList.remove("hidden");
+      cancel.classList.add("hidden");
+    }
+
     function step(){
+      if(S.cancelGen){
+        done();
+        $("genMeta").textContent = T.cancelled(i, S.rows.length);
+        return;
+      }
       var end = Math.min(i+25, S.rows.length);
       for(; i<end; i++){
         var row = S.rows[i];
@@ -1187,7 +1367,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
           out.file(nm, buf);
         }catch(e){ failed.push(i+1); }
       }
-      bar.style.width = Math.round(i/S.rows.length*100)+"%";
+      setProgress(Math.round(i/S.rows.length*100));
       $("genLabel").textContent = T.generating(i, S.rows.length);
       if(i < S.rows.length){ setTimeout(step, 0); }
       else finish();
@@ -1195,18 +1375,33 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
 
     function finish(){
       $("genLabel").textContent = T.zipping;
-      out.generateAsync({ type:"blob", compression:"DEFLATE" }).then(function(blob){
+      // Mỗi .docx bên trong đã là file nén; nén lại lần nữa ở zip ngoài chỉ tốn CPU
+      // mà dung lượng gần như không đổi → để STORE cho nhanh.
+      out.generateAsync({ type:"blob" }, function(meta){
+        var p = Math.round(meta.percent);
+        setProgress(p);
+        $("genLabel").textContent = T.zippingPct(p);
+      }).then(function(blob){
+        if(S.cancelGen){
+          done();
+          $("genMeta").textContent = T.cancelled(S.rows.length, S.rows.length);
+          return;
+        }
         // đặt theo tên danh sách Excel: một template dùng cho nhiều đợt, tên danh sách mới
         // gắn với đúng lô dữ liệu vừa xuất
         var src = refs.xlsx && refs.xlsx.meta ? refs.xlsx.meta.name : "";
         var zipName = (src.replace(/\.(xlsx|xlsm|xls|csv)$/i,"")||T.zipFallback)+T.zipSuffix(S.rows.length);
         saveBlob(blob, zipName);
-        prog.classList.remove("on"); bar.style.width="0";
-        $("genLabel").textContent = T.genN(S.rows.length);
-        btn.disabled=false; $("btnOne").disabled=false;
+        done();
         var msg = T.exported(S.rows.length-failed.length, S.rows.length);
         if(failed.length) msg += T.failedRows(failed.slice(0,10).join(", "), failed.length>10);
         $("genMeta").textContent = msg;
+      }).catch(function(err){
+        // khâu nén đổ (thường là hết bộ nhớ với danh sách rất lớn): phải mở lại nút,
+        // không thì người dùng mắc kẹt với nút xám và lời cảnh báo rời trang không tắt
+        done();
+        $("genMeta").textContent = T.zipFailed(S.rows.length);
+        alertBox("renderErr","warn", T.zipFailed(S.rows.length)+" "+esc((err && err.message) || err));
       });
     }
     step();
@@ -1254,18 +1449,52 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   /* ---------- init ---------- */
   applyStatic();
   $("genLabel").textContent = T.genAll;
-  $("rowCnt").textContent = T.rowOf(1,1);
   Array.prototype.forEach.call(document.querySelectorAll(".langsw button"), function(b){
     b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });
   });
 
-  wireDrop("dropXlsx","fileXlsx","xlsx", readExcel);
-  wireDrop("dropDocx","fileDocx","docx", readTemplate);
+  wireDrop("dropXlsx","fileXlsx","xlsx");
+  wireDrop("dropDocx","fileDocx","docx");
   $("prevRow").addEventListener("click", function(){ if(S.previewIndex>0){ S.previewIndex--; updatePreview(); } });
   $("nextRow").addEventListener("click", function(){ if(S.previewIndex<S.rows.length-1){ S.previewIndex++; updatePreview(); } });
-  $("pattern").addEventListener("input", function(){ S.pattern=$("pattern").value; if(S.rows.length) updateFnPrev(); });
+  $("pattern").addEventListener("input", function(){
+    S.pattern=$("pattern").value;
+    rememberPattern(S.pattern);          // lần sau mở lại khỏi phải gõ lại quy tắc
+    if(S.rows.length) updateFnPrev();
+  });
   $("btnGen").addEventListener("click", generateAll);
   $("btnOne").addEventListener("click", generateOne);
+  $("btnCancel").addEventListener("click", function(){ S.cancelGen = true; });
+
+  // nhảy thẳng tới một dòng: danh sách vài trăm dòng thì bấm ‹ › là không dùng được
+  function jumpToRow(){
+    var jump = $("rowJump");
+    var n = parseInt(jump.value, 10);
+    if(isNaN(n)) { updateRowMeta(); return; }
+    n = Math.min(Math.max(n, 1), S.rows.length);
+    jump.value = String(n);
+    if(n-1 !== S.previewIndex){ S.previewIndex = n-1; updatePreview(); }
+  }
+  $("rowJump").addEventListener("change", jumpToRow);
+  $("rowJump").addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); jumpToRow(); this.blur(); } });
+
+  // đang xuất mà đóng tab thì mất sạch công — hỏi lại một câu
+  window.addEventListener("beforeunload", function(e){
+    if(!S.generating) return;
+    e.preventDefault();
+    e.returnValue = T.leaveWarn;
+    return T.leaveWarn;
+  });
+
+  // kéo file vào bất kỳ đâu trên trang cũng nhận, tự phân về đúng ô theo phần mở rộng;
+  // đồng thời chặn hành vi mặc định của trình duyệt là mở thẳng file và mất hết trạng thái
+  ["dragenter","dragover"].forEach(function(ev){
+    document.addEventListener(ev, function(e){ e.preventDefault(); });
+  });
+  document.addEventListener("drop", function(e){
+    e.preventDefault();
+    if(e.dataTransfer) takeDrop(e.dataTransfer, null);
+  });
 
   /* phím tắt: ←/→ đổi dòng, ⌘/Ctrl+Enter xuất tất cả */
   document.addEventListener("keydown", function(e){
