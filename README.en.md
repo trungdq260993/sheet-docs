@@ -56,10 +56,14 @@ file is the whole app.
 
 Try it with the sample data in the repo:
 
-1. Drag `sample_data.xlsx` onto box **1**.
-2. Drag `sample_template.docx` onto box **2**.
+1. Drag `sample_data.en.xlsx` onto box **1**.
+2. Drag `sample_template.en.docx` onto box **2**.
 3. Check the preview and adjust the naming rule if you like.
 4. Hit **Generate … & download .zip**.
+
+The samples come as a matched pair per language — `*.en.*` for English
+(`StudentID`, `FullName`, …) and the unsuffixed files for Vietnamese
+(`MaSo`, `HoTen`, …). Same document, same layout, only the wording differs.
 
 > [!TIP]
 > `index.html` is a bilingual landing page with the full walkthrough — open it in a browser.
@@ -72,6 +76,14 @@ Try it with the sample data in the repo:
 - **Match checking** — an `x/y matched` meter and coloured chips show which placeholders have no column.
 - **Pattern-based file names** — `{ColumnName}` tokens, illegal characters stripped, duplicates handled.
 - **Multi-sheet files** — pick the sheet in the UI; switching recalculates instantly.
+- **Jump to any row** — type the row number into the box between the ‹ › buttons instead of clicking through.
+- **Drop files anywhere** — drop on any part of the page and the app routes each file to the right
+  box by extension; both files at once works too.
+- **Blank rows skipped** — empty rows, or rows holding only spaces, never become empty `.docx` files.
+- **Naming rule remembered** — it survives to your next visit, as long as it still matches a column
+  of the new spreadsheet.
+- **Cancel mid-run** — change your mind during a long export and hit **Cancel**; leaving the page
+  while it runs asks for confirmation.
 - **Reload in place** — edit the file in Office, hit **Reload**, no need to pick it again.
 - **Bilingual VI / EN** — switch language mid-task without losing state.
 - **Single-row export** — sanity-check one file before running the whole list.
@@ -151,6 +163,8 @@ Example: `DEC-{StaffID}-2026` → `DEC-001-2026.docx`
 | <kbd>←</kbd> <kbd>→</kbd> | Step through previewed rows |
 | <kbd>⌘</kbd> / <kbd>Ctrl</kbd> + <kbd>Enter</kbd> | Generate everything & download the `.zip` |
 
+For long lists, type the row number straight into the box between the ‹ › buttons and press <kbd>Enter</kbd>.
+
 ## Vietnamese / English
 
 The **VI / EN** switch in the header translates every string on the page, including the ones
@@ -180,12 +194,19 @@ The spreadsheet, the template and the results all live in browser memory. There 
 and no network call at runtime — even the typeface is embedded as base64, so the page never
 contacts Google Fonts and never exposes a visitor's IP.
 
+The only things that survive between visits are two small values in `localStorage`: the
+selected language (`sheetdocs.lang`) and the most recent file naming rule (`sheetdocs.pattern`).
+No spreadsheet or template content is ever stored — closing the tab clears it from memory.
+
 Want proof? Go offline and open `app.html`; everything still works.
 
 ## Deployment
 
 Static files only: no build step, no backend. Upload the folder and you're done — `index.html`
 at the root becomes the home page, the app lives at `/app`.
+
+`app.html` is self-contained, so a lone copy of it still runs. `index.html` needs the `assets/`
+folder (illustration) and the `sample_*` files (sample-data download links) alongside it.
 
 | Path | Content |
 | --- | --- |
@@ -201,7 +222,8 @@ folder. The site will be served at `https://<your-account>.github.io/sheet-docs/
 
 **Anywhere else** — Netlify, Vercel, S3 or any web server: copy the folder across.
 
-**No hosting at all** — `app.html` alone is enough: download it and double-click. Drop it on a
+**No hosting at all** — `app.html` alone is enough: download it and double-click. Copied on its
+own, only the *About & guide* link in its footer breaks; no functionality is lost. Drop it on a
 shared drive and the whole team can open it.
 
 ## Project structure
@@ -210,9 +232,13 @@ shared drive and the whole team can open it.
 sheet-docs/
 ├── index.html                  # Home — landing page and walkthrough, bilingual
 ├── app.html                    # The app — one file, all libraries and fonts embedded
-├── sample_data.xlsx            # Sample data to try it with
-├── sample_template.docx        # Sample template to try it with
+├── sample_data.xlsx            # Sample data — Vietnamese column names
+├── sample_template.docx        # Sample template — Vietnamese
+├── sample_data.en.xlsx         # Sample data — English column names
+├── sample_template.en.docx     # Sample template — English
 ├── assets/logo.svg
+├── assets/guide-vi.webp        # Numbered app screenshot used on the landing page (Vietnamese)
+├── assets/guide-en.webp        # Numbered app screenshot used on the landing page (English)
 ├── licenses/                   # Verbatim third-party license texts
 ├── LICENSE                     # MIT
 └── THIRD-PARTY-NOTICES.md      # Attribution for bundled libraries and fonts
@@ -236,8 +262,10 @@ All inlined into `app.html`. No `npm install`, no bundler, no lockfile.
   (docxtemplater supports both; it would need an extension).
 - Output is `.docx`; there is no direct `.pdf` export.
 - Templates must be `.docx`; older `.doc` files need a Save As first.
-- Everything runs on your machine's memory: a few hundred rows is comfortable, thousands make
-  the zipping slow and memory-hungry — split those into batches.
+- Everything runs on your machine's memory: a few hundred rows is comfortable, thousands get
+  memory-hungry — split those into batches. If zipping runs out of memory the app reports it and
+  re-enables the buttons instead of hanging. (The outer zip uses `STORE`, since each `.docx`
+  inside is already compressed.)
 
 ## Troubleshooting
 
@@ -248,6 +276,9 @@ All inlined into `app.html`. No `npm install`, no bundler, no lockfile.
 | "Template syntax error" | A `{ }` tag missing one brace, or nested like `{a{b}}`. |
 | Dates / numbers formatted wrong | Reformat that column in Excel and hit **Reload**; values are taken as Excel displays them. |
 | **Reload** doesn't see the new version | The browser lacks File System Access API support — use **Change file** instead. |
+| Fewer files than rows in the spreadsheet | Empty rows, and rows holding only spaces, are skipped — the app reports how many right under box 1. |
+| Accented text from a CSV comes out garbled | The CSV isn't UTF-8. The app decodes UTF-8 (BOM or not); for other encodings, open it in Excel and Save As `.xlsx`. |
+| Zipping fails part-way through | The list is too large for the memory available — split it into smaller batches and export again. |
 
 ## Browser support
 
@@ -263,14 +294,22 @@ Below 1080px the layout collapses into a single column, so tablets and phones wo
 
 Issues and pull requests are welcome. The project is deliberately a single file, so please note:
 
-- Don't introduce a build step or a runtime-fetched dependency — `app.html` must keep working
-  when opened directly over `file://` and with no network.
+- Don't introduce a build step or a runtime-fetched dependency — `app.html` must stay
+  **self-contained**: opened straight over `file://` with no network, it still works fully.
+- `index.html` is not self-contained: it uses the images in `assets/` and links to the
+  `sample_*` files. The rest of the rule still holds — no outside network calls, no CDN.
+- After changing the app's UI, re-shoot `assets/guide-vi.webp` and `guide-en.webp` to match:
+  load the sample pair, hide the app's header bar, pin badges 1–4 on the four boxes, export
+  WebP at 2144px wide (exactly twice the 1072px display box) and keep both language versions
+  the same size.
 - Any user-facing string has to be added to **both** languages in the `I18N` dictionary.
 - New libraries need their attribution added to `THIRD-PARTY-NOTICES.md`.
 
 ## License
 
 SheetDocs is released under the [MIT License](LICENSE) — © 2026 Đặng Quang Trung.
+The screenshots in `assets/` and the `sample_*` files are produced by this project and fall
+under the same license.
 
 The libraries and fonts bundled into `app.html` keep their own licenses; the required
 attributions live in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Ship that file and the

@@ -60,6 +60,10 @@ Thử ngay với dữ liệu mẫu có sẵn trong repo:
 3. Xem trước, chỉnh quy tắc đặt tên nếu muốn.
 4. Bấm **Tạo … & tải .zip**.
 
+File mẫu có hai bộ, dùng theo cặp: bộ không hậu tố đặt tên cột tiếng Việt
+(`MaSo`, `HoTen`…), bộ `*.en.*` đặt tên cột tiếng Anh (`StudentID`, `FullName`…).
+Cùng một mẫu giấy, cùng bố cục, chỉ khác phần chữ.
+
 > [!TIP]
 > `index.html` là trang giới thiệu kèm hướng dẫn đầy đủ, song ngữ — mở bằng trình duyệt.
 
@@ -71,6 +75,13 @@ Thử ngay với dữ liệu mẫu có sẵn trong repo:
 - **Kiểm tra mức khớp** — thanh đo `x/y khớp` và chip màu cho biết placeholder nào chưa có cột tương ứng.
 - **Đặt tên file theo mẫu** — dùng token `{TênCột}`, tự lọc ký tự cấm, tự xử lý tên trùng.
 - **Nhiều sheet** — chọn sheet ngay trên giao diện, đổi sheet là tính lại tức thì.
+- **Nhảy tới dòng bất kỳ** — gõ số dòng vào ô giữa hai nút ‹ ›, khỏi bấm từng dòng.
+- **Kéo thả vào đâu cũng được** — thả file ở bất kỳ chỗ nào trên trang, app tự phân về đúng ô
+  theo phần mở rộng; thả cả hai file một lượt cũng được.
+- **Tự bỏ dòng trống** — dòng rỗng hoặc chỉ có khoảng trắng bị loại, không sinh ra file `.docx` rỗng.
+- **Nhớ quy tắc đặt tên** — lần sau mở lại vẫn còn, miễn là quy tắc còn khớp cột của bảng tính mới.
+- **Huỷ giữa chừng** — đang xuất danh sách dài mà đổi ý thì bấm **Huỷ**; rời trang lúc đang chạy
+  cũng được hỏi lại.
 - **Tải lại tại chỗ** — sửa file trong Office rồi bấm **Tải lại**, không phải chọn lại file.
 - **Song ngữ VI / EN** — đổi ngôn ngữ giữa chừng không mất trạng thái đang làm.
 - **Xuất thử một dòng** — kiểm tra một file trước khi chạy cả danh sách.
@@ -149,6 +160,8 @@ Ví dụ: `QĐ-{MaSo}-2026` → `QĐ-001-2026.docx`
 | <kbd>←</kbd> <kbd>→</kbd> | Đổi dòng đang xem trước |
 | <kbd>⌘</kbd> / <kbd>Ctrl</kbd> + <kbd>Enter</kbd> | Tạo tất cả & tải `.zip` |
 
+Danh sách dài thì gõ thẳng số dòng vào ô giữa hai nút ‹ › rồi <kbd>Enter</kbd>.
+
 ## Song ngữ Việt / English
 
 Công tắc **VI / EN** ở góc phải thanh tiêu đề dịch toàn bộ chữ trên trang, kể cả chữ do JS
@@ -176,12 +189,19 @@ Bảng tính, template và kết quả đều nằm trong bộ nhớ trình duy�
 lệnh gọi mạng nào lúc chạy — kể cả phông chữ cũng đã nhúng base64 vào file, nên trang không
 gọi tới Google Fonts và không để lộ IP người dùng.
 
+Thứ duy nhất còn lại giữa các lần mở là hai giá trị nhỏ trong `localStorage`: ngôn ngữ đang
+chọn (`sheetdocs.lang`) và quy tắc đặt tên file dùng gần nhất (`sheetdocs.pattern`). Không có
+nội dung bảng tính hay template nào được lưu — đóng tab là chúng rời khỏi bộ nhớ.
+
 Muốn kiểm chứng: ngắt mạng rồi mở `app.html`, mọi thứ vẫn chạy đủ.
 
 ## Triển khai
 
 Chỉ là file tĩnh, không có bước build, không có backend. Đưa cả thư mục lên là xong;
 `index.html` ở gốc thành trang chủ, ứng dụng nằm ở `/app`.
+
+`app.html` tự chứa nên chép riêng một mình vẫn chạy. Còn `index.html` cần đi kèm thư mục
+`assets/` (ảnh minh hoạ) và các file `sample_*` (link tải dữ liệu mẫu).
 
 | Đường dẫn | Nội dung |
 | --- | --- |
@@ -197,7 +217,8 @@ Trang sẽ chạy tại `https://<tên-tài-khoản>.github.io/sheet-docs/`.
 
 **Nơi khác** — Netlify, Vercel, S3, hay bất kỳ web server nào: chép nguyên thư mục lên.
 
-**Dùng trên máy, không cần host** — chỉ cần `app.html`, tải về nháy đúp là chạy. Để trong thư
+**Dùng trên máy, không cần host** — chỉ cần `app.html`, tải về nháy đúp là chạy. Chép riêng
+một mình nó thì chỉ link *Giới thiệu & hướng dẫn* ở chân trang là gãy, chức năng không mất gì. Để trong thư
 mục dùng chung của phòng thì ai cũng mở được.
 
 ## Cấu trúc dự án
@@ -206,9 +227,13 @@ mục dùng chung của phòng thì ai cũng mở được.
 sheet-docs/
 ├── index.html                  # Trang chủ — giới thiệu + hướng dẫn, song ngữ
 ├── app.html                    # Ứng dụng — một file, đã nhúng mọi thư viện và phông chữ
-├── sample_data.xlsx            # Dữ liệu mẫu để thử
-├── sample_template.docx        # Template mẫu để thử
+├── sample_data.xlsx            # Dữ liệu mẫu — tên cột tiếng Việt
+├── sample_template.docx        # Template mẫu — tiếng Việt
+├── sample_data.en.xlsx         # Dữ liệu mẫu — tên cột tiếng Anh
+├── sample_template.en.docx     # Template mẫu — tiếng Anh
 ├── assets/logo.svg
+├── assets/guide-vi.webp        # Ảnh chụp app có đánh số, dùng ở trang chủ (bản tiếng Việt)
+├── assets/guide-en.webp        # Ảnh chụp app có đánh số, dùng ở trang chủ (bản tiếng Anh)
 ├── licenses/                   # Nguyên văn giấy phép của bên thứ ba
 ├── LICENSE                     # MIT
 └── THIRD-PARTY-NOTICES.md      # Ghi công thư viện và phông chữ nhúng sẵn
@@ -232,8 +257,9 @@ Tất cả nhúng inline trong `app.html`. Không `npm install`, không bundler,
   (docxtemplater làm được, cần mở rộng thêm).
 - Đầu ra là `.docx`, chưa xuất thẳng `.pdf`.
 - Template phải là `.docx`; file `.doc` đời cũ cần Save As trước.
-- Mọi thứ chạy bằng RAM của máy: vài trăm dòng thoải mái, hàng nghìn dòng thì khâu nén `.zip`
-  sẽ chậm và ngốn bộ nhớ — nên chia thành nhiều đợt.
+- Mọi thứ chạy bằng RAM của máy: vài trăm dòng thoải mái, hàng nghìn dòng thì ngốn bộ nhớ —
+  nên chia thành nhiều đợt. Nếu khâu nén không đủ bộ nhớ, app báo lỗi và mở lại nút thay vì
+  treo im. (Zip ngoài đóng gói kiểu `STORE` vì mỗi `.docx` bên trong vốn đã nén sẵn.)
 
 ## Xử lý sự cố
 
@@ -244,6 +270,9 @@ Tất cả nhúng inline trong `app.html`. Không `npm install`, không bundler,
 | "Template có lỗi cú pháp" | Thẻ `{ }` thiếu một bên ngoặc, hoặc lồng nhau kiểu `{a{b}}`. |
 | Ngày tháng / số sai định dạng | Định dạng lại cột đó trong Excel rồi bấm **Tải lại**; app lấy đúng giá trị Excel hiển thị. |
 | Nút **Tải lại** không thấy bản mới | Trình duyệt không hỗ trợ File System Access API — bấm **Đổi file** chọn lại. |
+| Số file ít hơn số dòng trong Excel | Dòng rỗng hoặc chỉ chứa khoảng trắng bị bỏ qua — app báo đã bỏ bao nhiêu dòng ngay dưới ô số 1. |
+| CSV mở ra chữ tiếng Việt bị hỏng dấu | File CSV không phải UTF-8. App tự giải mã UTF-8 (kể cả không BOM); bảng mã khác thì mở bằng Excel rồi Save As sang `.xlsx`. |
+| Nén `.zip` báo lỗi giữa chừng | Danh sách quá lớn so với bộ nhớ còn trống — chia thành vài đợt nhỏ hơn rồi xuất lại. |
 
 ## Trình duyệt hỗ trợ
 
@@ -259,14 +288,20 @@ Dưới 1080px giao diện tự gộp về một cột, dùng trên máy tính b
 
 Rất hoan nghênh issue và pull request. Vì dự án cố tình giữ dạng một-file, xin lưu ý:
 
-- Đừng thêm bước build hay dependency tải lúc chạy — `app.html` phải luôn tự chạy được khi
-  mở trực tiếp bằng `file://` và khi không có mạng.
+- Đừng thêm bước build hay dependency tải lúc chạy — `app.html` phải luôn **tự chứa**: mở
+  thẳng bằng `file://` và không có mạng vẫn chạy đủ.
+- `index.html` thì không tự chứa: nó dùng ảnh trong `assets/` và trỏ tới các file `sample_*`.
+  Ràng buộc còn lại vẫn giữ — không gọi ra mạng ngoài, không CDN.
+- Sửa giao diện app xong nhớ chụp lại `assets/guide-vi.webp` và `guide-en.webp` cho khớp:
+  nạp cặp file mẫu, ẩn thanh header của app, gắn số 1–4 vào bốn ô, xuất WebP rộng 2144px
+  (đúng gấp đôi khung hiển thị 1072px) và giữ hai bản cùng kích thước.
 - Chuỗi hiển thị phải thêm cho **cả hai** ngôn ngữ trong từ điển `I18N`.
 - Thư viện mới phải kèm ghi công trong `THIRD-PARTY-NOTICES.md`.
 
 ## Giấy phép
 
 Mã nguồn SheetDocs phát hành theo giấy phép [MIT](LICENSE) — © 2026 Đặng Quang Trung.
+Ảnh trong `assets/` và các file mẫu `sample_*` cũng do dự án tự tạo nên cùng nằm trong giấy phép này.
 
 Các thư viện và phông chữ nhúng sẵn trong `app.html` giữ giấy phép riêng của chúng; các
 dòng bản quyền bắt buộc kèm theo nằm ở [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
